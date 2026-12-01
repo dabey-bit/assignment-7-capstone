@@ -8,7 +8,7 @@ The files in this folder are deliberately edited test fixtures. The original [DE
 
 Run `python -B -X utf8 generate_faults.py` from the repository root. It regenerates every CSV, runs the checker on each one, and exits nonzero if an intended failure is missed. Use `python -B -X utf8 check_a7.py faults/missing-fixation.csv` to inspect one fixture. Data row numbers count from 1 after the header.
 
-The replay covered 76 fault files for 106 checks that can return PASS. It found a targeted failure for 106 checks. Files with any undetected target: 1.
+The replay covered 76 fault files for 106 checks that can return PASS. It found a targeted failure for 106 checks. Files with any undetected target: 0.
 
 Every fault uses `base_synthetic.csv` as its base. The [JSON report](detection.json) lists all actual failures, including side effects beyond the intended IDs.
 
@@ -88,5 +88,5 @@ Every fault uses `base_synthetic.csv` as its base. The [JSON report](detection.j
 | [missing-user-agent.csv](missing-user-agent.csv) | Set `user_agent` on data row 1 (`preload`) from `'Synthetic A7 test browser'` to `''`. | O69, I5 | None |
 | [zero-window-width.csv](zero-window-width.csv) | Set `window_width` on data row 1 (`preload`) from `'1280'` to `'0'`. | O70 | None |
 | [negative-window-height.csv](negative-window-height.csv) | Set `window_height` on data row 1 (`preload`) from `'800'` to `'-1'`. | O71 | None |
-| [truncated-frame-intervals.csv](truncated-frame-intervals.csv) | Set `frame_intervals_ms` on data row 39 (`fixation`) from `<value with 451 characters>` to `'[16.67]'`. | I3 | I3 |
+| [truncated-frame-intervals.csv](truncated-frame-intervals.csv) | Set `frame_intervals_ms` on data row 39 (`fixation`) from `<value with 451 characters>` to `'[16.67]'`. | I3 | None |
 | [combined-trial-and-rating-faults.csv](combined-trial-and-rating-faults.csv) | Set `response` on data row 8 (`expectation`) from `'55'` to `'101'`. Duplicated data row 355 (`expectation`) immediately after the original. | D5, O12, Q10 | None |

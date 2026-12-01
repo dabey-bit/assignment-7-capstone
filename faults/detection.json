@@ -4,7 +4,7 @@
   "pass_capable_checks": 106,
   "checks_with_detected_faults": 106,
   "fault_files": 76,
-  "files_with_missed_targets": 1,
+  "files_with_missed_targets": 0,
   "results": [
     {
       "file": "mixed-condition.csv",
@@ -294,7 +294,8 @@
       ],
       "actual_fail": [
         "Q9",
-        "I1"
+        "I1",
+        "I3"
       ],
       "missed": []
     },
@@ -938,7 +939,8 @@
       "actual_fail": [
         "Q9",
         "O64",
-        "I1"
+        "I1",
+        "I3"
       ],
       "missed": []
     },
@@ -966,7 +968,8 @@
       "actual_fail": [
         "Q9",
         "O66",
-        "I1"
+        "I1",
+        "I3"
       ],
       "missed": []
     },
@@ -1044,10 +1047,10 @@
       "expected_fail": [
         "I3"
       ],
-      "actual_fail": [],
-      "missed": [
+      "actual_fail": [
         "I3"
-      ]
+      ],
+      "missed": []
     },
     {
       "file": "combined-trial-and-rating-faults.csv",

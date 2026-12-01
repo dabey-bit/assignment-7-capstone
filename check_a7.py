@@ -760,8 +760,11 @@ def response_agreement(row):
 def frame_match(row):
     samples = intervals(row.get("frame_intervals_ms"))
     period = refresh_interval(row)
+    duration = delta(row, "offset_ms")
     count = integer(row.get("late_frames"))
-    return samples is not None and period is not None and count == sum(sample > 1.5 * period for sample in samples)
+    return (samples is not None and period is not None and duration is not None and duration > 0
+            and near(sum(samples), duration, period)
+            and count == sum(sample > 1.5 * period for sample in samples))
 
 
 def check_instrumentation(s):
@@ -788,14 +791,15 @@ def check_instrumentation(s):
     if timing_available(s, "I2", ("response_ms", "onset_ms", "refresh_hz_est"), criterion):
         s.check_rows("I2", s.select(TIMED_RESPONSE), response_agreement, criterion,
                      "Review that event.timeStamp and the logged onset share the monotonic clock.")
-    criterion = "One positive refresh estimate and per-fixation late-frame counts recomputed from intervals above 1.5 frame lengths."
+    criterion = ("One positive refresh estimate. Per-fixation intervals sum to the measured duration within one frame "
+                 "and reproduce the late-frame count using the 1.5-frame threshold.")
     if timing_available(s, "I3", (*duration_columns, "late_frames", "frame_intervals_ms"), criterion):
         rates = {number(row.get("refresh_hz_est")) for row in s.rows}
         valid_rates = len(rates) == 1 and None not in rates and next(iter(rates)) > 0
-        bad = [row for row in fixations if not frame_match(row) or delta(row, "offset_ms") is None]
+        bad = [row for row in fixations if not frame_match(row)]
         anomalies = [row for row in fixations if (integer(row.get("late_frames")) or 0) > 0
                      or not near(delta(row, "offset_ms"), 1250, refresh_interval(row))]
-        evidence = f"{len(fixations) - len(bad)}/{len(fixations)} fixation rows have verifiable late-frame counts and durations."
+        evidence = f"{len(fixations) - len(bad)}/{len(fixations)} fixation rows have matching interval coverage and late-frame counts."
         if not valid_rates:
             evidence += " The session has missing, nonpositive or inconsistent refresh estimates."
         if bad:

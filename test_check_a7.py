@@ -108,6 +108,22 @@ class CheckerTest(unittest.TestCase):
         for pid in ("Q9", "I1", "I2", "I3"):
             self.assertEqual(verdicts[pid], "FAIL", pid)
 
+    def test_truncated_frame_series_fails_with_the_right_count(self):
+        self.add_synthetic_timing()
+        self.edit("fixation", frame_intervals_ms="[16.67]")
+        verdicts = self.verdicts()
+        self.assertEqual(verdicts["Q9"], "PASS")
+        self.assertEqual(verdicts["O68"], "PASS")
+        self.assertEqual(verdicts["I3"], "FAIL")
+
+    def test_full_frame_series_can_include_a_correctly_reported_late_frame(self):
+        self.add_synthetic_timing()
+        self.edit("fixation", frame_intervals_ms=json.dumps([26] + [1000/60]*74), late_frames="1")
+        verdicts = self.verdicts()
+        self.assertEqual(verdicts["I3"], "PASS")
+        result = next(result for result in self.session.results if result.property_id == "I3")
+        self.assertIn("Timing audit trial numbers: 1.", result.evidence)
+
     def test_cli_writes_results_and_exits_nonzero_on_failures(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "results.json"
