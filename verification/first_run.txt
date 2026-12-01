@@ -1,0 +1,183 @@
+ D1 PASS         data/demo_baseline_02.csv | 375/375 rows met the criterion.
+ D2 PASS         data/demo_baseline_02.csv | 296/296 rows met the criterion.
+ D3 PASS         data/demo_baseline_02.csv | 1 distinct assignment source values, 1 allowed.
+    Follow up: Review the assignment code for independent .5/.5 draws and absence of ID-dependent assignment.
+ D4 PASS         data/demo_baseline_02.csv | 1 distinct pairs across 296 rows.
+    Follow up: Review the independent identity draw in the source.
+ D5 PASS         data/demo_baseline_02.csv | 80 rows, 80 distinct indices, 0 incorrect sections.
+ D6 PASS         data/demo_baseline_02.csv | Help counts by section: [7, 7, 7, 7, 7, 7, 7, 7]; 80 outcome rows.
+ D7 PASS         data/demo_baseline_02.csv | Help counts by section: [7, 7, 7, 7, 7, 7, 7, 7]; 80 outcome rows.
+    Follow up: Inspect when the schedule is made and whether the shuffle takes any participant input or constrains run length.
+ D8 UNDETERMINED data/demo_baseline_02.csv | Exported outcome rows cannot identify the source of the decision.
+    Expected: Outcomes are read only from the schedule generated before the task.
+    Follow up: Trace the schedule through build_round and outcome_screen.
+ D9 PASS         data/demo_baseline_02.csv | Observed after-trial values: (3, 7, 15, 18, 23, 26, 35, 38, 43, 48, 53, 57, 63, 66, 75, 78).
+D10 PASS         data/demo_baseline_02.csv | 17/17 rows met the criterion.
+D11 PASS         data/demo_baseline_02.csv | Observed after-trial values: (12, 30, 60, 72).
+D12 PASS         data/demo_baseline_02.csv | Checked 16 memory and 4 attention positions.
+D13 PASS         data/demo_baseline_02.csv | 16 flagged trial indices; 296 main trial rows.
+D14 FAIL         data/demo_baseline_02.csv | 15/15 practice rows violate partner identity; 14 trial rows (expected 14).
+    Expected: Z.I. in slot and section 0, practice outcomes 1/0/1/0, typing on 2 and 4, probes on 3 and 4, no fixation.
+D15 PASS         data/demo_baseline_02.csv | 160/160 rows met the criterion.
+D16 PASS         data/demo_baseline_02.csv | Checked constancy across 375 rows; values withheld.
+    Follow up: Compare with the launch URL privately and review the code paths that consume the ID.
+ Q1 PASS         data/demo_baseline_02.csv | 1 full-screen rows, 1 successful; first events ['preload', 'fullscreen'].
+    Follow up: Test the button and Space separately. Confirm the prompt wording and that the browser actually enters full screen.
+ Q2 PASS         data/demo_baseline_02.csv | All 38 event positions matched.
+    Follow up: Watch the opening through trial 1. Confirm page titles and order where the export uses the shared instruction label.
+ Q3 PILOT        data/demo_baseline_02.csv | This behavior requires observation or source evidence.
+    Expected: Instruction pages accept Space only after the 400 ms gate.
+    Follow up: Try a different key, an early tap, a later tap and held Space between two pages.
+ Q4 UNDETERMINED data/demo_baseline_02.csv | No approved reference file matching the specified SHA-256 is available for comparison.
+    Expected: Long instructions match the Word document named and hashed in Q4.
+    Follow up: Locate the version referenced in Q4, or document an approved spec change before using a different reference.
+ Q5 PILOT        data/demo_baseline_02.csv | This behavior requires observation or source evidence.
+    Expected: The strategy page shows the common sentence and the assigned condition paragraph.
+    Follow up: Read both condition versions and compare with Q5.
+ Q6 PASS         data/demo_baseline_02.csv | Observed section numbers: [1, 2, 3, 4, 5, 6, 7].
+    Follow up: Compare the reminder at strategy practice, final instructions and all seven breaks in both conditions.
+ Q7 PILOT        data/demo_baseline_02.csv | This behavior requires observation or source evidence.
+    Expected: Comprehension has the specified questions and order and continues without feedback.
+    Follow up: Leave a question unanswered, then submit wrong answers and confirm the task continues without feedback.
+ Q8 PASS         data/demo_baseline_02.csv | All 323 event positions matched.
+ Q9 UNDETERMINED data/demo_baseline_02.csv | No data for onset_ms, offset_ms, refresh_hz_est.
+    Expected: Software inter-trial duration is 1250 ms ± one observed refresh interval.
+    Follow up: Record the missing values on the specified rows and export the instrumented run.
+Q10 PASS         data/demo_baseline_02.csv | 84/84 rows met the criterion.
+    Follow up: Check the partner name, photo, question, labels, endpoints and one-point steps on screen.
+Q11 PASS         data/demo_baseline_02.csv | 36/36 rows met the criterion.
+    Follow up: Watch a help probe and a no-help probe. Compare wording, labels, icon and the blank area before the outcome.
+Q12 PILOT        data/demo_baseline_02.csv | This behavior requires observation or source evidence.
+    Expected: Click the slider before Space can submit, including a click at its starting value.
+    Follow up: Press Space before and after clicking at the starting value. Check that the Continue button stays hidden.
+Q13 PASS         data/demo_baseline_02.csv | 84/84 rows met the criterion.
+    Follow up: Check both icons and messages. Press before 300 ms, then around 500 ms on another trial, and wait beyond 1000 ms on a third. Try holding Space from the preceding screen.
+Q14 PASS         data/demo_baseline_02.csv | 26 typing rows for 26 no-help trial keys. 26 recorded 20 entries.
+    Follow up: Try another character, pasted text, a repeated Space, and a fast second entry. Check the cleared field and progress counter.
+Q15 PILOT        data/demo_baseline_02.csv | This behavior requires observation or source evidence.
+    Expected: The specified memory question accepts only the first button click and gives no feedback.
+    Follow up: Press Space and then click an answer. Check the wording and watch for any timeout or feedback.
+Q16 PASS         data/demo_baseline_02.csv | 4/4 rows met the criterion.
+    Follow up: Click below 100 and press Space, then set 100. Verify only the latter advances and the earlier attempt is counted.
+Q17 PASS         data/demo_baseline_02.csv | Observed section numbers: [1, 2, 3, 4, 5, 6, 7].
+    Follow up: Read the break text at a section boundary. Verify the section number, reminder and Space-only continuation.
+Q18 PASS         data/demo_baseline_02.csv | 8 item rows, 8 in the expected positions.
+    Follow up: Compare the wording and anchors of all eight items, including the condition-specific mental-effort question.
+Q19 PASS         data/demo_baseline_02.csv | 1 rows; 1 non-blank.
+    Follow up: Submit blank and whitespace, then text. Check that the warning appears and only text advances.
+Q20 PASS         data/demo_baseline_02.csv | Age, gender and race rows: 1, 1, 1. Response values withheld.
+    Follow up: Try Continue with unanswered items. Select both free-text options in a test and verify that typed text is exported.
+Q21 PILOT        data/demo_baseline_02.csv | The DEMO excludes the live credit redirect. The export can establish screen order, covered by Q18.
+    Expected: The final debrief displays the approved details and the research build credits the SONA ID.
+    Follow up: Observe the DEMO debrief and verify the live redirect privately against the approved study configuration.
+Q22 PASS         data/demo_baseline_02.csv | 149/149 rows met the criterion.
+    Follow up: Inspect timeout configuration and wait at each response-screen type to confirm that no response times out.
+Q23 PASS         data/demo_baseline_02.csv | 1 preload rows, 1 successful.
+    Follow up: Check the six filenames in the preload list and watch for placeholders or images loading late.
+ O1 PASS         data/demo_baseline_02.csv | 375 applicable rows.
+ O2 PASS         data/demo_baseline_02.csv | 375 applicable rows.
+ O3 PASS         data/demo_baseline_02.csv | 375 applicable rows.
+ O4 PASS         data/demo_baseline_02.csv | 375 applicable rows.
+ O5 PASS         data/demo_baseline_02.csv | 375 applicable rows.
+ O6 FAIL         data/demo_baseline_02.csv | 375 applicable rows. Invalid value or relationship on 15 rows (8, 9, 11, 12, 13, 25, 26, 27, ...).
+    Expected: partner_name: All rows, Z.I. in practice and D.J. or M.J. otherwise. Empty on all unlisted rows.
+ O7 FAIL         data/demo_baseline_02.csv | 375 applicable rows. Invalid value or relationship on 15 rows (8, 9, 11, 12, 13, 25, 26, 27, ...).
+    Expected: partner_help_rate: All rows, 0.50 in practice or the assigned 0.30/0.70 in the main task. Empty on all unlisted rows.
+ O8 PASS         data/demo_baseline_02.csv | 310 applicable rows.
+ O9 PASS         data/demo_baseline_02.csv | 331 applicable rows.
+O10 PASS         data/demo_baseline_02.csv | 375 applicable rows.
+O11 PASS         data/demo_baseline_02.csv | 375 applicable rows.
+O12 PASS         data/demo_baseline_02.csv | 375 applicable rows.
+O13 PASS         data/demo_baseline_02.csv | 375 applicable rows.
+O14 PASS         data/demo_baseline_02.csv | 330 applicable rows.
+O15 PASS         data/demo_baseline_02.csv | 330 applicable rows.
+O16 PASS         data/demo_baseline_02.csv | 20 applicable rows.
+O17 PASS         data/demo_baseline_02.csv | 338 applicable rows.
+O18 PASS         data/demo_baseline_02.csv | 310 applicable rows.
+O19 PASS         data/demo_baseline_02.csv | 327 applicable rows.
+O20 FAIL         data/demo_baseline_02.csv | 220 applicable rows. Unexpected value outside the listed row types on 9 rows (15, 38, 78, 119, 160, 200, 240, 281, ...).
+    Expected: response: Ratings and attention: bounded integers. Outcome: one literal space. Survey: the defined JSON answer object. Empty on all unlisted rows.
+O21 FAIL         data/demo_baseline_02.csv | 229 applicable rows. Unexpected value outside the listed row types on 1 rows (2).
+    Expected: rt: Specified sliders, outcomes, surveys, slider example, partner intro and breaks. Nonnegative ms, at least 300 ms for outcomes. Empty on all unlisted rows.
+O22 PASS         data/demo_baseline_02.csv | 132 applicable rows.
+O23 PASS         data/demo_baseline_02.csv | 102 applicable rows.
+O24 PASS         data/demo_baseline_02.csv | 102 applicable rows.
+O25 PASS         data/demo_baseline_02.csv | 84 applicable rows.
+O26 PASS         data/demo_baseline_02.csv | 84 applicable rows.
+O27 PASS         data/demo_baseline_02.csv | 102 applicable rows.
+O28 PASS         data/demo_baseline_02.csv | 164 applicable rows.
+O29 PASS         data/demo_baseline_02.csv | 164 applicable rows.
+O30 PASS         data/demo_baseline_02.csv | 164 applicable rows.
+O31 PASS         data/demo_baseline_02.csv | 164 applicable rows.
+O32 PASS         data/demo_baseline_02.csv | 36 applicable rows.
+O33 PASS         data/demo_baseline_02.csv | 18 applicable rows.
+O34 PASS         data/demo_baseline_02.csv | 36 applicable rows.
+O35 PASS         data/demo_baseline_02.csv | 18 applicable rows.
+O36 PASS         data/demo_baseline_02.csv | 18 applicable rows.
+O37 PASS         data/demo_baseline_02.csv | 26 applicable rows.
+O38 PASS         data/demo_baseline_02.csv | 26 applicable rows.
+O39 PASS         data/demo_baseline_02.csv | 17 applicable rows.
+O40 PASS         data/demo_baseline_02.csv | 17 applicable rows.
+O41 PASS         data/demo_baseline_02.csv | 17 applicable rows.
+O42 PASS         data/demo_baseline_02.csv | 17 applicable rows.
+O43 PASS         data/demo_baseline_02.csv | 17 applicable rows.
+O44 PASS         data/demo_baseline_02.csv | 17 applicable rows.
+O45 PASS         data/demo_baseline_02.csv | 17 applicable rows.
+O46 PASS         data/demo_baseline_02.csv | 17 applicable rows.
+O47 PASS         data/demo_baseline_02.csv | 4 applicable rows.
+O48 PASS         data/demo_baseline_02.csv | 4 applicable rows.
+O49 PASS         data/demo_baseline_02.csv | 4 applicable rows.
+O50 PASS         data/demo_baseline_02.csv | 4 applicable rows.
+O51 PASS         data/demo_baseline_02.csv | 2 applicable rows.
+O52 PASS         data/demo_baseline_02.csv | 1 applicable rows.
+O53 PASS         data/demo_baseline_02.csv | 1 applicable rows.
+O54 PASS         data/demo_baseline_02.csv | 1 applicable rows.
+O55 PASS         data/demo_baseline_02.csv | 1 applicable rows.
+O56 PASS         data/demo_baseline_02.csv | 1 applicable rows.
+O57 PASS         data/demo_baseline_02.csv | 8 applicable rows.
+O58 PASS         data/demo_baseline_02.csv | 1 applicable rows.
+O59 PASS         data/demo_baseline_02.csv | 1 applicable rows.
+O60 PASS         data/demo_baseline_02.csv | 1 applicable rows.
+O61 PASS         data/demo_baseline_02.csv | 1 applicable rows.
+O62 PASS         data/demo_baseline_02.csv | 2 applicable rows.
+O63 PASS         data/demo_baseline_02.csv | 132 applicable rows.
+O64 UNDETERMINED data/demo_baseline_02.csv | No values for onset_ms in this export.
+    Expected: onset_ms: Timed screen rows, finite nonnegative timestamp in ms. Empty on all unlisted rows.
+    Follow up: Add onset_ms to the applicable rows and export an instrumented run.
+O65 UNDETERMINED data/demo_baseline_02.csv | No values for response_ms in this export.
+    Expected: response_ms: Timed single-response rows, finite nonnegative timestamp in ms. Empty on all unlisted rows.
+    Follow up: Add response_ms to the applicable rows and export an instrumented run.
+O66 UNDETERMINED data/demo_baseline_02.csv | No values for offset_ms in this export.
+    Expected: offset_ms: Fixation rows, finite nonnegative timestamp in ms. Empty on all unlisted rows.
+    Follow up: Add offset_ms to the applicable rows and export an instrumented run.
+O67 UNDETERMINED data/demo_baseline_02.csv | No values for refresh_hz_est in this export.
+    Expected: refresh_hz_est: All rows, positive finite estimated refresh rate in Hz. Empty on all unlisted rows.
+    Follow up: Add refresh_hz_est to the applicable rows and export an instrumented run.
+O68 UNDETERMINED data/demo_baseline_02.csv | No values for late_frames in this export.
+    Expected: late_frames: Fixation rows, nonnegative integer count. Empty on all unlisted rows.
+    Follow up: Add late_frames to the applicable rows and export an instrumented run.
+O69 PASS         data/demo_baseline_02.csv | 375 applicable rows.
+    Follow up: Verify its origin and capture point in the deployed build or platform configuration.
+O70 UNDETERMINED data/demo_baseline_02.csv | No values for window_width in this export.
+    Expected: window_width: All rows, positive integer width in CSS pixels. Empty on all unlisted rows.
+    Follow up: Add window_width to the applicable rows and export an instrumented run.
+O71 UNDETERMINED data/demo_baseline_02.csv | No values for window_height in this export.
+    Expected: window_height: All rows, positive integer height in CSS pixels. Empty on all unlisted rows.
+    Follow up: Add window_height to the applicable rows and export an instrumented run.
+ I1 UNDETERMINED data/demo_baseline_02.csv | No data for onset_ms, offset_ms.
+    Expected: Monotonic onset estimates for timed screens. Fixation offset equals the next expectation onset.
+    Follow up: Record the missing values on the specified rows and export the instrumented run.
+ I2 UNDETERMINED data/demo_baseline_02.csv | No data for response_ms, onset_ms, refresh_hz_est.
+    Expected: Response follows onset and the interval agrees with rt or memory_rt within one refresh interval.
+    Follow up: Record the missing values on the specified rows and export the instrumented run.
+ I3 UNDETERMINED data/demo_baseline_02.csv | No data for onset_ms, offset_ms, refresh_hz_est, late_frames, frame_intervals_ms.
+    Expected: One positive refresh estimate and per-fixation late-frame counts recomputed from intervals above 1.5 frame lengths.
+    Follow up: Record the missing values on the specified rows and export the instrumented run.
+ I4 UNDETERMINED data/demo_baseline_02.csv | Values in the file alone cannot identify when the browser handlers started or stopped the clock.
+    Expected: Response time origins match the declared screen-specific origins.
+    Follow up: Review the deployed jsPsych version, slider and outcome plugins, and the custom first-move and memory handlers.
+ I5 UNDETERMINED data/demo_baseline_02.csv | No data for window_width, window_height.
+    Expected: User agent and positive CSS pixel dimensions are present in the file.
+    Follow up: Record the missing values on the specified rows and export the instrumented run.
+Totals: 89 PASS, 5 FAIL, 6 PILOT, 15 UNDETERMINED
+Design cells (files): feel/high=1, feel/low=0, notfeel/high=0, notfeel/low=0
