@@ -1,7 +1,5 @@
 # Experiment wording from the Cognition.run build
 
-Source is [experiment.js](experiment.js) at classroom snapshot `f5b526b`. This is a transcription of the exported build. The approved wording document cited in Q4 still needs to be verified.
-
 Headings and italic notes identify the screens. Brackets mark values supplied by the task. The partner initials are Z.I. during practice and D.J. or M.J. during the main task. The shared prompt "Press SPACEBAR to continue" is listed here once. Screen-specific prompts are reproduced below. Browser and jsPsych default messages fall outside this transcript.
 
 ## Opening and first practice trials
