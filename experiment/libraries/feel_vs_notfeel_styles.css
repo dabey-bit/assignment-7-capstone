@@ -1,0 +1,1002 @@
+/* =========================================================================
+   FEEL vs. NOT FEEL STUDY STYLES
+
+   One set of shared measurements keeps comparable screens identical:
+
+     body text       18px, line height 1.7, colour #222
+     headings (h2)   26px, #2c3e50, centred
+     text pages      860px wide with the same left edge on every page,
+                     vertically centred like every other screen
+                     (instructions, comprehension check, end questions,
+                     demographics). The JS adds .text-page to the content
+                     area on these screens.
+     trial screens   vertically centred (fixation, rating screens, outcome,
+                     typing task, memory question, partner intro, breaks)
+     rating screens  a fixed-height header with the question pinned to its
+                     bottom edge, so the slider sits at exactly the same
+                     height on the expectation, emotion, attention-check and
+                     end-of-task screens
+     buttons         one style for every Continue button
+     SPACEBAR prompt fixed footer on every screen that advances with SPACEBAR
+
+   jsPsych 7's html-slider-response plugin renders
+     #jspsych-html-slider-response-wrapper
+       #jspsych-html-slider-response-stimulus   (our .rating-header)
+       .jspsych-html-slider-response-container (slider + absolutely
+                                                positioned labels)
+     [prompt]
+     #jspsych-html-slider-response-next        (hidden; SPACEBAR clicks it)
+   jsPsych 8 uses the same markup.
+   ========================================================================= */
+
+/* ============ BASE ============ */
+
+body {
+  padding: 0;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.jspsych-display-element {
+  color: #222;
+}
+
+/* Content area is vertically centred by default. "safe center" keeps tall
+   pages reachable; the plain value is the fallback for older browsers. */
+.jspsych-content-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  align-items: safe center !important;
+  justify-content: center !important;
+  min-height: 100svh !important;
+  overflow-y: auto !important;
+  padding: 48px 0 96px 0 !important;   /* bottom room for the fixed footer */
+  box-sizing: border-box !important;
+}
+
+.jspsych-content {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#jspsych-content {
+  max-height: none !important;
+}
+
+.jspsych-instructions-nav {
+  display: none !important;
+}
+
+/* ============ TEXT PAGES ============ */
+/* Same width and left edge on every instruction / questionnaire page, and
+   centred vertically so the text sits in the middle of the screen. */
+
+.jspsych-content.text-page {
+  align-self: center;
+  align-self: safe center;
+  width: min(860px, 92vw);
+  max-width: none;
+  margin: 0 auto !important;
+  text-align: center;
+}
+
+.instruction-text {
+  font-size: 18px;
+  line-height: 1.7;
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.instruction-text p {
+  margin: 0 0 16px 0;
+}
+
+.instruction-text h1,
+.instruction-text h2 {
+  color: #2c3e50;
+}
+
+.instruction-text h2,
+.instruction-text h3 {
+  text-align: center;
+}
+
+.instruction-text h2 {
+  font-size: 26px;
+  line-height: 1.3;
+  margin: 0 0 22px 0;
+}
+
+.instruction-text ol,
+.instruction-text ul {
+  display: inline-block;
+  max-width: 760px;
+  text-align: left;
+  margin: 0 auto 16px auto;
+  padding-left: 28px;
+}
+
+.instruction-text li {
+  margin-bottom: 12px;
+}
+
+.inline-continue {
+  margin-top: 28px !important;
+}
+
+.centered-line {
+  text-align: center;
+  margin: 0 !important;
+}
+
+.fullscreen-message {
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 0 0 22px 0;
+}
+
+/* ============ BUTTONS ============ */
+/* One style for every Continue button (survey pages, open-ended page, age
+   page, full screen page). The memory-question buttons use the same style,
+   a little larger because they are the response. */
+
+.jspsych-btn,
+#jspsych-fullscreen-btn,
+#text-continue-btn,
+#age-continue-btn {
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  padding: 10px 30px;
+  color: #222;
+  background-color: #fff;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.jspsych-btn:hover {
+  background-color: #f2f2f2;
+  border-color: #999;
+}
+
+/* The survey plugin's submit button carries both .jspsych-survey-multi-choice
+   and .jspsych-btn; it is shown in normal flow at the end of the form. */
+#jspsych-survey-multi-choice-next {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 8px auto 0 auto !important;
+  pointer-events: auto !important;
+}
+
+/* "Press SPACEBAR to continue" under a Continue button: same text style as
+   the fixed footer, just in normal flow so it never covers a long form. */
+#survey-spacebar-hint {
+  font-size: 15px;
+  font-weight: 600;
+  color: #444;
+  text-align: center;
+  margin: 12px 0 0 0;
+}
+
+/* ============ FOOTER SPACEBAR PROMPT ============ */
+
+.spacebar-instruction {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  font-size: 15px;
+  font-weight: 600;
+  color: #444;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  z-index: 999;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ============ WELCOME ============ */
+
+.welcome-container {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.welcome-container h1 {
+  font-size: 56px;
+  color: #c62828;
+  font-weight: bold;
+  margin: 0 0 32px 0;
+}
+
+.welcome-container p {
+  font-size: 18px;
+  color: #333;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ============ FIXATION ============ */
+
+.next-trial-message {
+  font-size: 26px;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 auto;
+  color: #222;
+}
+
+/* ============ SLIDER (RATING) SCREENS ============ */
+
+#jspsych-html-slider-response-wrapper {
+  margin: 0 !important;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#jspsych-html-slider-response-stimulus {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Fixed height, contents pinned to the bottom edge: the question's last line
+   and therefore the slider land on the same pixel row on every rating
+   screen, whatever sits above the question (partner photo, outcome
+   reminder, or nothing). 236px fits the tallest header, the expectation
+   screen (initials + photo + question). */
+.rating-header {
+  height: 236px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 40px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.slider-question-title {
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 1.4;
+  text-align: center;
+  margin: 0;
+  max-width: 860px;
+}
+
+.question-sub {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* The endpoint labels are absolutely positioned inside the slider container,
+   so they add no height. This bottom margin reserves room for them and is
+   the same on every rating screen. */
+.slider-container-wrapper {
+  width: 800px;
+  max-width: 94vw;
+  margin: 0 auto 96px auto;
+}
+
+.jspsych-html-slider-response-container {
+  width: 800px !important;
+  margin: 0 auto !important;
+  text-align: center;
+}
+
+.jspsych-slider {
+  width: 800px !important;
+  height: 24px !important;
+  background: linear-gradient(to bottom, #e8e8e8, #d0d0d0);
+  border-radius: 12px;
+  cursor: pointer;
+  border: 2px solid #999;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.jspsych-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #5a5a5a, #3a3a3a);
+  border: 3px solid #000;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  margin-top: -8px;
+}
+
+.jspsych-slider::-moz-range-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #5a5a5a, #3a3a3a);
+  border: 3px solid #000;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.jspsych-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 24px;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.jspsych-slider::-moz-range-track {
+  width: 100%;
+  height: 24px;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+/* Endpoint labels. The plugin wraps each label in a span with an inline
+   font-size of 80%; only that wrapper span is reset here. */
+.jspsych-html-slider-response-container > div > div > span {
+  font-size: 100% !important;
+}
+
+/* small gap between the bar and its labels, same on every scale */
+.jspsych-html-slider-response-container > div > div {
+  margin-top: 6px;
+}
+
+.lbl-main {
+  font-size: 20px !important;
+  line-height: 1.3;
+  display: inline-block;
+}
+
+.lbl-sub {
+  font-size: 14px !important;
+  line-height: 1.35;
+  color: #333;
+  display: inline-block;
+  text-align: center;
+  margin-top: 2px;
+}
+
+/* With only two labels each label box spans the whole track, so long
+   endpoint descriptions are capped to wrap neatly under their endpoint. */
+.lbl-sub-wide {
+  max-width: 220px;
+}
+
+/* "Click on the bar to move the slider..." */
+.slider-instruction {
+  font-size: 16px;
+  color: #666;
+  margin: 0;
+  text-align: center;
+}
+
+/* Plugin's own Continue button is hidden; SPACEBAR clicks it. */
+#jspsych-html-slider-response-next {
+  display: none !important;
+  visibility: hidden !important;
+  position: absolute !important;
+  left: -9999px !important;
+  top: -9999px !important;
+}
+
+/* Expectation header: initials, photo, question */
+.expectation-container h2 {
+  margin: 0 !important;
+  font-size: 24px !important;
+  line-height: 1.2;
+}
+
+.expectation-container .benefactor-image {
+  margin: 0 auto !important;
+}
+
+/* Outcome reminder slot on the emotion screens. The start-of-trial version
+   has an empty slot of the same size, so both versions match exactly. */
+.outcome-reminder-wrapper,
+.outcome-reminder-spacer {
+  height: 96px;
+  width: 520px;
+  max-width: 92vw;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.outcome-reminder {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 22px;
+  font-weight: bold;
+  padding: 0 20px 0 24px;
+  background-color: #f5f5f5;
+  border: 3px solid #999;
+  border-radius: 8px;
+  width: 100%;
+  height: 96px;
+  box-sizing: border-box;
+}
+
+.outcome-reminder img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.outcome-reminder.help-border {
+  border-color: #28a745;
+  color: #28a745;
+}
+
+.outcome-reminder.no-help-border {
+  border-color: #dc3545;
+  color: #dc3545;
+}
+
+/* ============ PARTNER PHOTO ============ */
+/* The ring is an outset box-shadow rather than a border, so it sits flush
+   against the photo with no pale gap. object-fit keeps the figure's
+   proportions inside the circle. */
+.benefactor-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto;
+  border: 0;
+  box-shadow: 0 0 0 3px #333;
+  object-fit: cover;
+  object-position: center top;
+  background-color: #fff;
+}
+
+/* ============ OUTCOME SCREEN ============ */
+/* Help and no-help use the same image size and the same box size, so the
+   two outcomes look identical apart from colour and wording. */
+
+.outcome-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+}
+
+.outcome-image {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.outcome-box {
+  width: 520px;
+  max-width: 92vw;
+  min-height: 150px;
+  box-sizing: border-box;
+  padding: 24px 32px;
+  border: 3px solid #333;
+  border-radius: 10px;
+  margin: 0 auto;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1.5;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.outcome-box p {
+  margin: 0;
+}
+
+.help-outcome {
+  background-color: #d4edda;
+  border-color: #28a745;
+}
+
+.no-help-outcome {
+  background-color: #f8d7da;
+  border-color: #dc3545;
+}
+
+/* ============ TYPING TASK ============ */
+
+.typing-task {
+  width: 480px;
+  max-width: 92vw;
+  box-sizing: border-box;
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0 auto;
+  padding: 24px 32px 28px 32px;
+  background-color: #e8e8e8;
+  border: 2px solid #999;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.typing-task h2 {
+  font-size: 26px;
+  margin: 0 0 12px 0;
+}
+
+.typing-task p {
+  margin: 0 0 6px 0;
+}
+
+.muted {
+  font-size: 15px;
+  color: #666;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+input[type="text"].ones-box {
+  font-size: 24px;
+  padding: 12px;
+  width: 80px;
+  text-align: center;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 26px;
+  background-color: #e0e0e0;
+  border: 2px solid #999;
+  border-radius: 8px;
+  margin: 20px auto 10px auto;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: #4caf50;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* ============ PARTNER INTRODUCTION ============ */
+
+.benefactor-intro-container {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(860px, 92vw);
+  margin: 0 auto;
+  gap: 18px;
+}
+
+.benefactor-intro-container h2 {
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: bold;
+  color: #2c3e50;
+  margin: 0 0 6px 0;
+}
+
+.benefactor-intro-container .benefactor-image {
+  margin: 0 auto 6px auto;
+}
+
+.benefactor-intro-container p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ============ SLIDER EXAMPLE IMAGE ============ */
+
+.slider-examples-container {
+  text-align: center;
+}
+
+.slider-examples-lead {
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 0 0 28px 0;
+  text-align: center;
+}
+
+.slider-example-item h3 {
+  font-size: 20px;
+  margin: 0 0 14px 0;
+}
+
+.slider-example-img {
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  border: 2px solid #aaa;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  background-color: #fff;
+}
+
+/* ============ SECTION BREAK SCREENS ============ */
+
+.block-transition-container {
+  text-align: center;
+  width: min(860px, 92vw);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.block-body-text {
+  font-size: 18px;
+  line-height: 1.7;
+  font-weight: normal;
+  font-style: normal;
+  color: #222;
+  margin: 0;
+}
+
+/* ============ STRATEGY REMINDER BOX ============ */
+/* Same box on the practice intro and at every section break. Text matches
+   the surrounding body text (no italics). */
+
+.strategy-reminder {
+  width: 100%;
+  max-width: 760px;
+  margin: 6px auto;
+  padding: 16px 24px;
+  background-color: #eaf2fb;
+  border: 2px solid #5b8fc7;
+  border-radius: 8px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #1f2d3d;
+  text-align: center;
+  font-style: normal;
+  box-sizing: border-box;
+}
+
+.instruction-text .strategy-reminder {
+  margin: 24px auto 0 auto;
+}
+
+/* ============ MEMORY QUESTIONS ============ */
+/* Same heading and body text as the instruction screens; standard buttons. */
+
+.memory-check {
+  width: min(860px, 92vw);
+  margin: 0 auto;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.memory-check h2 {
+  font-size: 26px;
+  line-height: 1.3;
+  color: #2c3e50;
+  margin: 0 0 22px 0;
+}
+
+.memory-check p {
+  margin: 0 0 16px 0;
+}
+
+.memory-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.memory-btn {
+  min-width: 240px;
+}
+
+/* ============ QUESTIONNAIRE PAGES ============ */
+/* Comprehension check, gender and race (jsPsych survey plugin). jsPsych 7
+   calls the form "-form" and jsPsych 8 "_form"; both are covered. */
+
+.survey-preamble {
+  width: 100%;
+  margin: 0 0 28px 0;
+  text-align: center;
+}
+
+.survey-preamble:empty {
+  display: none;
+}
+
+.survey-preamble p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #222;
+  margin: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ddd;
+}
+
+#jspsych-survey-multi-choice-form,
+#jspsych-survey-multi-choice_form {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+/* Question centred; its answer options sit in one block (.mc-options, added
+   by the JS) that is centred under the question, with every radio button on
+   a shared left edge. */
+.jspsych-survey-multi-choice-question {
+  margin: 0 0 30px 0 !important;
+  text-align: center !important;
+}
+
+.mc-options {
+  display: inline-block;
+  text-align: left;
+  max-width: 100%;
+}
+
+/* question wording */
+p.jspsych-survey-multi-choice-text {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0 0 10px 0;
+}
+
+/* answer options */
+label.jspsych-survey-multi-choice-text,
+.jspsych-survey-multi-choice-option label {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.jspsych-survey-multi-choice-option {
+  margin: 8px 0;
+}
+
+/* radio button on the left, wrapped lines of a long option aligned with the
+   option text rather than running back under the button */
+.jspsych-survey-multi-choice-option label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.jspsych-survey-multi-choice-option input[type="radio"] {
+  flex: 0 0 auto;
+  margin: 0;
+  position: relative;
+  top: 2px;
+}
+
+/* a short instruction line inside a question */
+.jspsych-survey-multi-choice-text .question-sub,
+.open-ended-item .question-sub,
+.age-container .question-sub {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 1.5;
+  color: #444;
+  margin-top: 4px;
+}
+
+.inline-other-text {
+  margin-left: 10px;
+  width: 220px;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 4px 8px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
+/* ============ OPEN-ENDED AND AGE PAGES ============ */
+
+.open-ended-container {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.open-ended-item {
+  margin-bottom: 28px;
+}
+
+.open-ended-item label {
+  font-size: 18px;
+  font-weight: 600;
+  color: #222;
+  display: block;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.open-ended-item textarea {
+  width: 100%;
+  font-size: 16px;
+  padding: 12px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  resize: vertical;
+  box-sizing: border-box;
+  font-family: inherit;
+  color: #222;
+  background: #fafafa;
+}
+
+.open-ended-actions {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.field-warning {
+  color: #dc3545;
+  font-size: 15px;
+  margin: 6px 0 0 0;
+  display: none;
+}
+
+.field-invalid {
+  border-color: #dc3545 !important;
+}
+
+.age-container {
+  text-align: center;
+  width: 100%;
+  margin: 0;
+}
+
+.age-container label {
+  font-size: 18px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+#age-input {
+  display: block;
+  margin: 0 auto 20px auto;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 18px;
+  width: 160px;
+  text-align: center;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  outline: none;
+}
+
+#age-warning {
+  margin: -12px 0 16px 0;
+}
+
+/* ============ DEBRIEFING SCREEN ============ */
+/* Most text of any screen, so slightly tighter than the standard text so it
+   fits on one page on a 1280 x 720 screen. Centred, not a text page. */
+
+.debriefing {
+  font-size: 16px;
+  line-height: 1.45;
+  width: min(860px, 92vw);
+  margin: -20px auto;
+}
+
+.instruction-text .debriefing h1 {
+  font-size: 24px;
+  margin: 0 0 4px 0;
+  text-align: center;
+}
+
+.instruction-text .debriefing h2 {
+  font-size: 19px;
+  margin: 0 0 12px 0;
+  text-align: center;
+}
+
+.debriefing p {
+  margin: 0 0 9px 0;
+}
+
+.debriefing .irb-line {
+  margin: 0 0 4px 0;
+  color: #444;
+}
+
+.debriefing-exit {
+  text-align: center;
+  font-size: 17px;
+  margin: 14px 0 0 0 !important;
+}
+
+.hrpp-survey {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 12px 0 0 0;
+  padding: 14px 18px;
+  border: 1px solid #d5dbe0;
+  border-radius: 8px;
+  background: #fafbfc;
+  box-sizing: border-box;
+}
+
+.hrpp-qr {
+  flex: 0 0 112px;
+  width: 112px;
+  height: 112px;
+  display: block;
+  background: #fff;
+}
+
+.hrpp-text {
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.hrpp-survey .hrpp-text p {
+  margin: 0 0 6px 0;
+}
+
+.hrpp-survey .hrpp-text p:last-child {
+  margin-bottom: 0;
+}
+
+.hrpp-title {
+  font-weight: 700;
+  font-style: italic;
+  color: #2c3e50;
+}
+
+.hrpp-link a {
+  color: #1a5fb4;
+  word-break: break-all;
+}
