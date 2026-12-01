@@ -1,0 +1,1074 @@
+{
+  "original_export": "data/demo_baseline_02.csv",
+  "synthetic_base": "base_synthetic.csv",
+  "pass_capable_checks": 106,
+  "checks_with_detected_faults": 106,
+  "fault_files": 76,
+  "files_with_missed_targets": 1,
+  "results": [
+    {
+      "file": "mixed-condition.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `condition` on data row 1 (`preload`) from `'feel'` to `'notfeel'`.",
+      "expected_fail": [
+        "D1",
+        "O2"
+      ],
+      "actual_fail": [
+        "D1",
+        "O2"
+      ],
+      "missed": []
+    },
+    {
+      "file": "mixed-help-condition.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `help_condition` on data row 1 (`preload`) from `'high'` to `'low'`.",
+      "expected_fail": [
+        "D2",
+        "O3"
+      ],
+      "actual_fail": [
+        "D2",
+        "D6",
+        "D7",
+        "O3",
+        "O7"
+      ],
+      "missed": []
+    },
+    {
+      "file": "invalid-assignment-source.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `assignment_source` on data row 1 (`preload`) from `'url_override'` to `'unrecognized'`.",
+      "expected_fail": [
+        "D3",
+        "O4"
+      ],
+      "actual_fail": [
+        "D3",
+        "O4"
+      ],
+      "missed": []
+    },
+    {
+      "file": "unknown-partner-image.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `partner_image` on data row 40 (`expectation`) from `'Benefactor C.png'` to `'unrecognized.png'`.",
+      "expected_fail": [
+        "D4",
+        "O5"
+      ],
+      "actual_fail": [
+        "D4",
+        "O5"
+      ],
+      "missed": []
+    },
+    {
+      "file": "trial-number-outside-range.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `trial_number` on data row 40 (`expectation`) from `'1'` to `'81'`.",
+      "expected_fail": [
+        "D5",
+        "O14"
+      ],
+      "actual_fail": [
+        "D5",
+        "D15",
+        "Q8",
+        "O14",
+        "O15",
+        "O17",
+        "O24",
+        "O25",
+        "O26",
+        "O28",
+        "O31",
+        "I1"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-help-count.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `outcome` on data row 41 (`outcome`) from `'1'` to `'0'`.",
+      "expected_fail": [
+        "D6",
+        "D7",
+        "Q14"
+      ],
+      "actual_fail": [
+        "D6",
+        "D7",
+        "Q8",
+        "Q14",
+        "O27",
+        "O29"
+      ],
+      "missed": []
+    },
+    {
+      "file": "memory-on-prohibited-position.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `after_trial_in_partner` on data row 50 (`memory_check`) from `'3'` to `'4'`.",
+      "expected_fail": [
+        "D9",
+        "D12",
+        "O39",
+        "O40"
+      ],
+      "actual_fail": [
+        "D9",
+        "D10",
+        "D12",
+        "O39",
+        "O40",
+        "O41",
+        "O46"
+      ],
+      "missed": []
+    },
+    {
+      "file": "wrong-memory-target.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `target_trial_in_partner` on data row 50 (`memory_check`) from `'2'` to `'1'`.",
+      "expected_fail": [
+        "D10",
+        "O41"
+      ],
+      "actual_fail": [
+        "D10",
+        "O41",
+        "O44",
+        "O45"
+      ],
+      "missed": []
+    },
+    {
+      "file": "attention-on-wrong-trial.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `after_trial` on data row 86 (`attention_check`) from `'12'` to `'13'`.",
+      "expected_fail": [
+        "D11",
+        "O48"
+      ],
+      "actual_fail": [
+        "D11",
+        "D12",
+        "O48"
+      ],
+      "missed": []
+    },
+    {
+      "file": "probe-in-wrong-trial.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `is_probe` on data row 39 (`fixation`) from `'false'` to `'true'`.",
+      "expected_fail": [
+        "D13",
+        "O18"
+      ],
+      "actual_fail": [
+        "D13",
+        "O18"
+      ],
+      "missed": []
+    },
+    {
+      "file": "practice-partner-label.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `partner_name` on data row 8 (`expectation`) from `'Z.I.'` to `'D.J.'`.",
+      "expected_fail": [
+        "D14",
+        "O6"
+      ],
+      "actual_fail": [
+        "D14",
+        "O6"
+      ],
+      "missed": []
+    },
+    {
+      "file": "practice-partner-rate.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `partner_help_rate` on data row 8 (`expectation`) from `'0.50'` to `'0.70'`.",
+      "expected_fail": [
+        "O7"
+      ],
+      "actual_fail": [
+        "O7"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-previous-expectation.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `prev_expectation` on data row 43 (`expectation`) from `'56'` to `'999'`.",
+      "expected_fail": [
+        "D15",
+        "O28"
+      ],
+      "actual_fail": [
+        "D15",
+        "O28"
+      ],
+      "missed": []
+    },
+    {
+      "file": "inconsistent-sona-id.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `sona_id` on data row 1 (`preload`) from `'null'` to `'DEMO-SYNTHETIC-ID'`.",
+      "expected_fail": [
+        "D16",
+        "O1"
+      ],
+      "actual_fail": [
+        "D16",
+        "O1"
+      ],
+      "missed": []
+    },
+    {
+      "file": "fullscreen-failed.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `success` on data row 2 (`fullscreen`) from `'true'` to `'false'`.",
+      "expected_fail": [
+        "Q1"
+      ],
+      "actual_fail": [
+        "Q1"
+      ],
+      "missed": []
+    },
+    {
+      "file": "opening-event-order.csv",
+      "base": "base_synthetic.csv",
+      "change": "Swapped data row 3 (`welcome`) and data row 4 (`instruction`) without changing their logged indices.",
+      "expected_fail": [
+        "Q2",
+        "O12"
+      ],
+      "actual_fail": [
+        "Q2",
+        "O12",
+        "O13"
+      ],
+      "missed": []
+    },
+    {
+      "file": "invalid-break-section.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `section_number` on data row 78 (`section_break`) from `'1'` to `'8'`.",
+      "expected_fail": [
+        "Q6",
+        "Q17",
+        "O17"
+      ],
+      "actual_fail": [
+        "Q6",
+        "Q8",
+        "Q17",
+        "O17"
+      ],
+      "missed": []
+    },
+    {
+      "file": "missing-fixation.csv",
+      "base": "base_synthetic.csv",
+      "change": "Removed data row 39 (`fixation`).",
+      "expected_fail": [
+        "Q8"
+      ],
+      "actual_fail": [
+        "Q8",
+        "O12"
+      ],
+      "missed": []
+    },
+    {
+      "file": "slow-fixation.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `offset_ms` on data row 39 (`fixation`) from `'77250'` to `'77285.0'`.",
+      "expected_fail": [
+        "Q9"
+      ],
+      "actual_fail": [
+        "Q9",
+        "I1"
+      ],
+      "missed": []
+    },
+    {
+      "file": "wrong-slider-start.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `slider_start` on data row 8 (`expectation`) from `'50'` to `'49'`.",
+      "expected_fail": [
+        "Q10",
+        "O63"
+      ],
+      "actual_fail": [
+        "Q10",
+        "O63"
+      ],
+      "missed": []
+    },
+    {
+      "file": "wrong-post-outcome-banner.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `received_help` on data row 28 (`emotion_rating`) from `'true'` to `'false'`.",
+      "expected_fail": [
+        "Q11",
+        "O33"
+      ],
+      "actual_fail": [
+        "Q11",
+        "O33"
+      ],
+      "missed": []
+    },
+    {
+      "file": "outcome-response-too-early.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `rt` on data row 9 (`outcome`) from `'596'` to `'299'`.",
+      "expected_fail": [
+        "Q13",
+        "O21"
+      ],
+      "actual_fail": [
+        "Q13",
+        "O21",
+        "I2"
+      ],
+      "missed": []
+    },
+    {
+      "file": "below-maximum-attention-response.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `response` on data row 86 (`attention_check`) from `'100'` to `'99'`.",
+      "expected_fail": [
+        "Q16",
+        "O20",
+        "O49"
+      ],
+      "actual_fail": [
+        "Q16",
+        "O20",
+        "O49"
+      ],
+      "missed": []
+    },
+    {
+      "file": "unknown-end-measure.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `item` on data row 363 (`end_measure`) from `'strategy_feel'` to `'unrecognized'`.",
+      "expected_fail": [
+        "Q18",
+        "O57"
+      ],
+      "actual_fail": [
+        "Q18",
+        "O57"
+      ],
+      "missed": []
+    },
+    {
+      "file": "blank-open-ended-answer.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `emotion_basis` on data row 371 (`open_ended`) from `'Scripted baseline test response.'` to `'   '`.",
+      "expected_fail": [
+        "Q19",
+        "O58"
+      ],
+      "actual_fail": [
+        "Q19",
+        "O58"
+      ],
+      "missed": []
+    },
+    {
+      "file": "blank-age.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `age` on data row 372 (`demographics_age`) from `'30'` to `''`.",
+      "expected_fail": [
+        "Q20",
+        "O59"
+      ],
+      "actual_fail": [
+        "Q20",
+        "O59"
+      ],
+      "missed": []
+    },
+    {
+      "file": "missing-rating-response.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `response` on data row 8 (`expectation`) from `'55'` to `''`.",
+      "expected_fail": [
+        "Q22"
+      ],
+      "actual_fail": [
+        "Q10",
+        "Q22",
+        "O20",
+        "O24",
+        "O28",
+        "O31"
+      ],
+      "missed": []
+    },
+    {
+      "file": "invalid-preload-success.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `success` on data row 1 (`preload`) from `'true'` to `'unknown'`.",
+      "expected_fail": [
+        "Q23",
+        "O62"
+      ],
+      "actual_fail": [
+        "Q23",
+        "O62"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-practice-help-level.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `partner_help_level` on data row 8 (`expectation`) from `'practice'` to `'high'`.",
+      "expected_fail": [
+        "O8"
+      ],
+      "actual_fail": [
+        "O8"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-partner-slot.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `partner_slot` on data row 8 (`expectation`) from `'0'` to `'1'`.",
+      "expected_fail": [
+        "O9"
+      ],
+      "actual_fail": [
+        "D14",
+        "O9"
+      ],
+      "missed": []
+    },
+    {
+      "file": "unknown-event.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `event` on data row 3 (`welcome`) from `'welcome'` to `'unrecognized'`.",
+      "expected_fail": [
+        "O10"
+      ],
+      "actual_fail": [
+        "Q2",
+        "O10",
+        "O11"
+      ],
+      "missed": []
+    },
+    {
+      "file": "missing-plugin-column.csv",
+      "base": "base_synthetic.csv",
+      "change": "Removed the `trial_type` column and its values from the whole file.",
+      "expected_fail": [
+        "O11"
+      ],
+      "actual_fail": [
+        "O11"
+      ],
+      "missed": []
+    },
+    {
+      "file": "negative-elapsed-time.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `time_elapsed` on data row 1 (`preload`) from `'139'` to `'-1'`.",
+      "expected_fail": [
+        "O13"
+      ],
+      "actual_fail": [
+        "O13"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-trial-in-partner.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `trial_in_partner` on data row 39 (`fixation`) from `'1'` to `'2'`.",
+      "expected_fail": [
+        "O15"
+      ],
+      "actual_fail": [
+        "O15"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-trial-in-section.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `trial_in_section` on data row 50 (`memory_check`) from `'3'` to `'9'`.",
+      "expected_fail": [
+        "O16"
+      ],
+      "actual_fail": [
+        "D9",
+        "O16"
+      ],
+      "missed": []
+    },
+    {
+      "file": "invalid-practice-flag.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `is_practice` on data row 8 (`expectation`) from `'true'` to `'unknown'`.",
+      "expected_fail": [
+        "O19"
+      ],
+      "actual_fail": [
+        "D14",
+        "O6",
+        "O7",
+        "O8",
+        "O9",
+        "O17",
+        "O19",
+        "O24",
+        "O25",
+        "O26",
+        "O28",
+        "O31"
+      ],
+      "missed": []
+    },
+    {
+      "file": "first-move-after-response.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `first_move_rt` on data row 8 (`expectation`) from `'44'` to `'10000'`.",
+      "expected_fail": [
+        "O22"
+      ],
+      "actual_fail": [
+        "O22",
+        "O26"
+      ],
+      "missed": []
+    },
+    {
+      "file": "outcome-outside-binary-range.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `outcome` on data row 9 (`outcome`) from `'1'` to `'2'`.",
+      "expected_fail": [
+        "O23"
+      ],
+      "actual_fail": [
+        "D14",
+        "O23",
+        "O27",
+        "O29"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-copied-expectation.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `expectation` on data row 9 (`outcome`) from `'55'` to `'999'`.",
+      "expected_fail": [
+        "O24"
+      ],
+      "actual_fail": [
+        "O24",
+        "O27"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-copied-expectation-rt.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `expectation_rt` on data row 9 (`outcome`) from `'171'` to `'-1'`.",
+      "expected_fail": [
+        "O25"
+      ],
+      "actual_fail": [
+        "O25"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-copied-first-move-rt.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `expectation_first_move_rt` on data row 9 (`outcome`) from `'44'` to `'-1'`.",
+      "expected_fail": [
+        "O26"
+      ],
+      "actual_fail": [
+        "O26"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-prediction-error.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `rpe` on data row 9 (`outcome`) from `'45'` to `'101'`.",
+      "expected_fail": [
+        "O27"
+      ],
+      "actual_fail": [
+        "O27",
+        "O30"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-previous-outcome.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `prev_outcome` on data row 43 (`expectation`) from `'1'` to `'2'`.",
+      "expected_fail": [
+        "O29"
+      ],
+      "actual_fail": [
+        "O29"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-previous-rpe.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `prev_rpe` on data row 43 (`expectation`) from `'44'` to `'101'`.",
+      "expected_fail": [
+        "O30"
+      ],
+      "actual_fail": [
+        "O30"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-expectation-update.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `update_from_prev` on data row 43 (`expectation`) from `'1'` to `'101'`.",
+      "expected_fail": [
+        "O31"
+      ],
+      "actual_fail": [
+        "O31"
+      ],
+      "missed": []
+    },
+    {
+      "file": "invalid-rating-phase.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `rating_timing` on data row 26 (`emotion_rating`) from `'pre'` to `'unknown'`.",
+      "expected_fail": [
+        "O32"
+      ],
+      "actual_fail": [
+        "D14",
+        "Q2",
+        "Q11",
+        "O32",
+        "O34",
+        "O36"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-copied-pre-emotion.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `pre_emotion` on data row 28 (`emotion_rating`) from `'18'` to `'101'`.",
+      "expected_fail": [
+        "O34"
+      ],
+      "actual_fail": [
+        "O34"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-copied-post-emotion.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `post_emotion` on data row 28 (`emotion_rating`) from `'18'` to `'101'`.",
+      "expected_fail": [
+        "O35"
+      ],
+      "actual_fail": [
+        "O35"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-emotion-change.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `emotion_change` on data row 28 (`emotion_rating`) from `'0'` to `'201'`.",
+      "expected_fail": [
+        "O36"
+      ],
+      "actual_fail": [
+        "O36"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incomplete-typing.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `typing_completed` on data row 13 (`typing_task`) from `'true'` to `'false'`.",
+      "expected_fail": [
+        "O37"
+      ],
+      "actual_fail": [
+        "O37"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-typing-count.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `typing_count` on data row 13 (`typing_task`) from `'20'` to `'19'`.",
+      "expected_fail": [
+        "O38",
+        "Q14"
+      ],
+      "actual_fail": [
+        "Q14",
+        "O38"
+      ],
+      "missed": []
+    },
+    {
+      "file": "invalid-memory-response.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `memory_response` on data row 50 (`memory_check`) from `'yes'` to `'unknown'`.",
+      "expected_fail": [
+        "O42"
+      ],
+      "actual_fail": [
+        "O42",
+        "O45",
+        "O46"
+      ],
+      "missed": []
+    },
+    {
+      "file": "negative-memory-rt.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `memory_rt` on data row 50 (`memory_check`) from `'215'` to `'-1'`.",
+      "expected_fail": [
+        "O43"
+      ],
+      "actual_fail": [
+        "O43",
+        "I2"
+      ],
+      "missed": []
+    },
+    {
+      "file": "wrong-memory-correct-answer.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `memory_correct_answer` on data row 50 (`memory_check`) from `'no'` to `'yes'`.",
+      "expected_fail": [
+        "O44"
+      ],
+      "actual_fail": [
+        "D10",
+        "O44"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-memory-score.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `memory_correct` on data row 50 (`memory_check`) from `'false'` to `'true'`.",
+      "expected_fail": [
+        "O45"
+      ],
+      "actual_fail": [
+        "O45"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-memory-one-back-score.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `matches_one_back` on data row 50 (`memory_check`) from `'false'` to `'true'`.",
+      "expected_fail": [
+        "O46"
+      ],
+      "actual_fail": [
+        "O46"
+      ],
+      "missed": []
+    },
+    {
+      "file": "invalid-attention-check-number.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `check_number` on data row 86 (`attention_check`) from `'1'` to `'99'`.",
+      "expected_fail": [
+        "O47"
+      ],
+      "actual_fail": [
+        "D11",
+        "O47"
+      ],
+      "missed": []
+    },
+    {
+      "file": "invalid-attention-attempt-count.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `attention_failed_attempts` on data row 86 (`attention_check`) from `'0'` to `'-1'`.",
+      "expected_fail": [
+        "O50"
+      ],
+      "actual_fail": [
+        "O50"
+      ],
+      "missed": []
+    },
+    {
+      "file": "invalid-comprehension-page.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `page` on data row 35 (`comprehension_check`) from `'1'` to `'3'`.",
+      "expected_fail": [
+        "O51"
+      ],
+      "actual_fail": [
+        "Q2",
+        "O20",
+        "O51",
+        "O52",
+        "O56"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-comprehension-score-first-page.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `comprehension_score_p1` on data row 35 (`comprehension_check`) from `'2'` to `'-1'`.",
+      "expected_fail": [
+        "O52"
+      ],
+      "actual_fail": [
+        "O52",
+        "O56"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-comprehension-score-second-page.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `comprehension_score_p2` on data row 36 (`comprehension_check`) from `'1'` to `'-1'`.",
+      "expected_fail": [
+        "O53"
+      ],
+      "actual_fail": [
+        "O53",
+        "O56"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-comprehension-answer-key.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `strategy_comp_correct_answer` on data row 36 (`comprehension_check`) from `<value with 118 characters>` to `'unrecognized'`.",
+      "expected_fail": [
+        "O54"
+      ],
+      "actual_fail": [
+        "O54"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-ignore-option-flag.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `chose_ignore_option` on data row 36 (`comprehension_check`) from `'false'` to `'true'`.",
+      "expected_fail": [
+        "O55"
+      ],
+      "actual_fail": [
+        "O55"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-total-comprehension-score.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `comprehension_score` on data row 36 (`comprehension_check`) from `'3'` to `'4'`.",
+      "expected_fail": [
+        "O56"
+      ],
+      "actual_fail": [
+        "O56"
+      ],
+      "missed": []
+    },
+    {
+      "file": "unexpected-self-describe-text.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `gender_self_describe` on data row 373 (`demographics_gender`) from `''` to `'Synthetic test text'`.",
+      "expected_fail": [
+        "O60"
+      ],
+      "actual_fail": [
+        "Q20",
+        "O60"
+      ],
+      "missed": []
+    },
+    {
+      "file": "unexpected-other-race-text.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `race_other_text` on data row 374 (`demographics_race`) from `''` to `'Synthetic test text'`.",
+      "expected_fail": [
+        "O61"
+      ],
+      "actual_fail": [
+        "Q20",
+        "O61"
+      ],
+      "missed": []
+    },
+    {
+      "file": "negative-onset.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `onset_ms` on data row 39 (`fixation`) from `'76000'` to `'-1'`.",
+      "expected_fail": [
+        "O64",
+        "I1"
+      ],
+      "actual_fail": [
+        "Q9",
+        "O64",
+        "I1"
+      ],
+      "missed": []
+    },
+    {
+      "file": "negative-response-timestamp.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `response_ms` on data row 8 (`expectation`) from `'14171.0'` to `'-1'`.",
+      "expected_fail": [
+        "O65",
+        "I2"
+      ],
+      "actual_fail": [
+        "O65",
+        "I2"
+      ],
+      "missed": []
+    },
+    {
+      "file": "negative-offset.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `offset_ms` on data row 39 (`fixation`) from `'77250'` to `'-1'`.",
+      "expected_fail": [
+        "O66"
+      ],
+      "actual_fail": [
+        "Q9",
+        "O66",
+        "I1"
+      ],
+      "missed": []
+    },
+    {
+      "file": "negative-refresh-rate.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `refresh_hz_est` on data row 1 (`preload`) from `'60'` to `'-60'`.",
+      "expected_fail": [
+        "O67"
+      ],
+      "actual_fail": [
+        "O67",
+        "I3"
+      ],
+      "missed": []
+    },
+    {
+      "file": "incorrect-late-frame-count.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `late_frames` on data row 39 (`fixation`) from `'0'` to `'-1'`.",
+      "expected_fail": [
+        "O68",
+        "I3"
+      ],
+      "actual_fail": [
+        "O68",
+        "I3"
+      ],
+      "missed": []
+    },
+    {
+      "file": "missing-user-agent.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `user_agent` on data row 1 (`preload`) from `'Synthetic A7 test browser'` to `''`.",
+      "expected_fail": [
+        "O69",
+        "I5"
+      ],
+      "actual_fail": [
+        "O69",
+        "I5"
+      ],
+      "missed": []
+    },
+    {
+      "file": "zero-window-width.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `window_width` on data row 1 (`preload`) from `'1280'` to `'0'`.",
+      "expected_fail": [
+        "O70"
+      ],
+      "actual_fail": [
+        "O70",
+        "I5"
+      ],
+      "missed": []
+    },
+    {
+      "file": "negative-window-height.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `window_height` on data row 1 (`preload`) from `'800'` to `'-1'`.",
+      "expected_fail": [
+        "O71"
+      ],
+      "actual_fail": [
+        "O71",
+        "I5"
+      ],
+      "missed": []
+    },
+    {
+      "file": "truncated-frame-intervals.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `frame_intervals_ms` on data row 39 (`fixation`) from `<value with 451 characters>` to `'[16.67]'`.",
+      "expected_fail": [
+        "I3"
+      ],
+      "actual_fail": [],
+      "missed": [
+        "I3"
+      ]
+    },
+    {
+      "file": "combined-trial-and-rating-faults.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `response` on data row 8 (`expectation`) from `'55'` to `'101'`. Duplicated data row 355 (`expectation`) immediately after the original.",
+      "expected_fail": [
+        "D5",
+        "O12",
+        "Q10"
+      ],
+      "actual_fail": [
+        "D5",
+        "Q8",
+        "Q10",
+        "O12",
+        "O20",
+        "O24",
+        "O28",
+        "O31"
+      ],
+      "missed": []
+    }
+  ]
+}

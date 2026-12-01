@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 import check_a7 as a7
+import generate_faults as faults
 
 
 ROOT = Path(__file__).resolve().parent
@@ -118,6 +119,20 @@ class CheckerTest(unittest.TestCase):
             self.assertEqual(report["summary"]["FAIL"], 5)
             self.assertEqual(report["design_cells_by_file"]["feel/high"], 1)
             self.assertIn("D14 FAIL", console.getvalue())
+
+    def test_held_out_combined_faults_on_unrelated_filename(self):
+        columns, rows = faults.synthetic_base()
+        memory = next(row for row in rows if row["event"] == "memory_check")
+        memory["memory_rt"] = "-20"
+        end = next(row for row in rows if row.get("item") == "strategy_success")
+        rows.remove(end)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "session.csv"
+            faults.write_csv(path, columns, rows)
+            session = a7.Session.read(path)
+            failed = {result.property_id for result in a7.run_checks(session, "test")
+                      if result.verdict == "FAIL"}
+        self.assertTrue({"Q18", "I2", "O12", "O43"} <= failed, failed)
 
 
 if __name__ == "__main__":
