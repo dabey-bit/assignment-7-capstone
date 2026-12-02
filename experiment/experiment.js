@@ -132,9 +132,7 @@ jsPsych.data.addProperties({
   condition: condition,
   help_condition: help_condition,
   assignment_source: assignment_source,
-  partner_name: partner.name,
-  partner_image: partner.image,
-  partner_help_rate: partner.help_prob
+  partner_image: partner.image
 });
 
 // ============ OUTCOME SCHEDULE ============
@@ -1354,7 +1352,12 @@ timeline.push(condition_instruction_screen);
 timeline.push(strategy_practice_intro);
 timeline.push(...build_round(practice_partner, { is_practice: true, is_probe: true, forced_outcome: 1, trial_number: 3, trial_in_partner: 3, section_number: 0 }));
 timeline.push(...build_round(practice_partner, { is_practice: true, is_probe: true, forced_outcome: 0, trial_number: 4, trial_in_partner: 4, section_number: 0 }));
-timeline.push(memory_check(practice_partner, 0, 4, { partner_slot: 0, partner_name: practice_partner.name, section_number: 0 }, true));
+timeline.push(memory_check(practice_partner, 0, 4, {
+  partner_slot: practice_partner.slot,
+  partner_name: practice_partner.name,
+  partner_help_rate: practice_partner.help_prob,
+  section_number: 0
+}, true));
 
 // Section 5: comprehension check and final instructions
 timeline.push(comprehension_check_p1);
@@ -1407,5 +1410,15 @@ timeline.push(demographics_age);
 timeline.push(demographics_gender);
 timeline.push(demographics_race);
 timeline.push(debriefing_screen);
+
+// jsPsych applies global data after each trial's data. Set these defaults
+// on the trials so the practice partner's fields keep their own values.
+for (const trial of timeline) {
+  trial.data = {
+    partner_name: partner.name,
+    partner_help_rate: partner.help_prob,
+    ...trial.data
+  };
+}
 
 jsPsych.run(timeline);
