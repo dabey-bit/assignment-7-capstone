@@ -10,7 +10,7 @@ from typing import Callable
 import check_a7 as checker
 
 
-BASELINE = Path("data/demo_baseline_02.csv")
+BASELINE = Path("data/superseded/demo_baseline_02.csv")
 SYNTHETIC = "base_synthetic.csv"
 MANUAL_ONLY = {"D8", "Q3", "Q4", "Q5", "Q7", "Q12", "Q15", "Q21", "I4"}
 TIMING_COLUMNS = {"onset_ms", "offset_ms", "response_ms", "late_frames", "frame_intervals_ms", "refresh_samples_ms",
@@ -297,7 +297,7 @@ def generate(destination):
 def write_readme(destination, report):
     lines = [
         "# Assignment 7 fault files", "",
-        "The files in this folder are deliberately edited test fixtures. The original [DEMO CSV](../data/demo_baseline_02.csv) stays in `data/`.", "",
+        f"The files in this folder are deliberately edited test fixtures. The original [DEMO CSV](../{BASELINE.as_posix()}) is in `data/superseded/`.", "",
         "[base_synthetic.csv](base_synthetic.csv) keeps the DEMO trial sequence. It corrects the known practice name and rate and keeps the checker columns, including the Space responses and fullscreen RT from the original export. It adds an artificial 60 Hz clock, fixation frame intervals, and window dimensions, and uses a placeholder browser string. Use the real DEMO CSV for observations about the original build.", "",
         "## Verify the corpus", "",
         "Run `python -B -X utf8 generate_faults.py` from the repository root. It regenerates every CSV, runs the checker on each one, and exits nonzero if an intended failure is missed. Use `python -B -X utf8 check_a7.py faults/missing-fixation.csv` to inspect one fixture. Data row numbers count from 1 after the header.", "",

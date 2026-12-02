@@ -13,7 +13,7 @@ import generate_faults as faults
 
 
 ROOT = Path(__file__).resolve().parent
-BASELINE = ROOT / "data" / "demo_baseline_02.csv"
+BASELINE = ROOT / faults.BASELINE
 
 
 class CheckerTest(unittest.TestCase):

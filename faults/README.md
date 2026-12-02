@@ -1,6 +1,6 @@
 # Assignment 7 fault files
 
-The files in this folder are deliberately edited test fixtures. The original [DEMO CSV](../data/demo_baseline_02.csv) stays in `data/`.
+The files in this folder are deliberately edited test fixtures. The original [DEMO CSV](../data/superseded/demo_baseline_02.csv) is in `data/superseded/`.
 
 [base_synthetic.csv](base_synthetic.csv) keeps the DEMO trial sequence. It corrects the known practice name and rate and keeps the checker columns, including the Space responses and fullscreen RT from the original export. It adds an artificial 60 Hz clock, fixation frame intervals, and window dimensions, and uses a placeholder browser string. Use the real DEMO CSV for observations about the original build.
 
