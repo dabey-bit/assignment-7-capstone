@@ -13,7 +13,7 @@ import check_a7 as checker
 BASELINE = Path("data/demo_baseline_02.csv")
 SYNTHETIC = "base_synthetic.csv"
 MANUAL_ONLY = {"D8", "Q3", "Q4", "Q5", "Q7", "Q12", "Q15", "Q21", "I4"}
-TIMING_COLUMNS = {"onset_ms", "offset_ms", "response_ms", "late_frames", "frame_intervals_ms",
+TIMING_COLUMNS = {"onset_ms", "offset_ms", "response_ms", "late_frames", "frame_intervals_ms", "refresh_samples_ms",
                   "refresh_hz_est", "window_width", "window_height"}
 
 
@@ -30,26 +30,32 @@ def write_csv(path, columns, rows):
 
 def synthetic_base():
     session = checker.Session.read(BASELINE)
-    columns = [field.name for field in checker.output_fields(session, "test")] + ["frame_intervals_ms"]
+    columns = [field.name for field in checker.output_fields(session, "test")] + ["frame_intervals_ms", "refresh_samples_ms"]
     rows = []
     # Deliberately artificial clock. No samples from this clock belong in data/ or the timing audit.
     tick = 0
     samples = compact_json([16.67] * 75)
+    calibration = compact_json([1000 / 60] * 60)
+    in_main = False
     for original in session.rows:
         row = {column: original.get(column, "") for column in columns}
         row.update(dict.fromkeys(TIMING_COLUMNS, ""))
         label = checker.event(row)
         if checker.practice(row):
             row.update(partner_name="Z.I.", partner_help_rate="0.50")
-        row.update(refresh_hz_est="60", window_width="1280", window_height="800",
-                   user_agent="Synthetic A7 test browser")
+        row.update(refresh_hz_est="60", user_agent="Synthetic A7 test browser")
+        if label == "preload":
+            row["refresh_samples_ms"] = calibration
+        in_main = in_main or label == "fixation"
+        if in_main:
+            row.update(window_width="1280", window_height="800")
         if label in checker.TIMED_SCREEN:
             row["onset_ms"] = str(tick)
         if label in checker.TIMED_RESPONSE:
             rt_column = "memory_rt" if label == "memory_check" else "rt"
             row["response_ms"] = str(tick + float(row[rt_column]))
-        if label == "fixation":
-            row.update(offset_ms=str(tick + 1250), late_frames="0", frame_intervals_ms=samples)
+        if checker.fixation_end(row):
+            row.update(offset_ms=str(tick), late_frames="0", frame_intervals_ms=samples)
         rows.append(row)
         tick += 1250 if label == "fixation" else 2000
     return columns, rows
@@ -143,6 +149,7 @@ def flip(value):
 def cases():
     first = on("preload")
     fixation = on("fixation")
+    fixation_end = at("expectation")
     expectation = on("expectation")
     outcome = on("outcome")
     attention = on("attention_check")
@@ -175,7 +182,7 @@ def cases():
         Fault("opening-event-order", ("Q2", "O12"), swap_rows(on("welcome"), on("instruction"))),
         cell("invalid-break-section", "Q6 Q17 O17", "section_number", "8", on("section_break")),
         Fault("missing-fixation", ("Q8",), remove_row(fixation)),
-        cell("slow-fixation", "Q9", "offset_ms", lambda value: str(float(value) + 35), fixation),
+        cell("slow-fixation", "Q9", "offset_ms", lambda value: str(float(value) + 35), fixation_end),
         cell("wrong-slider-start", "Q10 O63", "slider_start", "49", expectation),
         cell("wrong-post-outcome-banner", "Q11 O33", "received_help", flip, post),
         cell("outcome-response-too-early", "Q13 O21", "rt", "299", outcome),
@@ -227,13 +234,14 @@ def cases():
         cell("unexpected-other-race-text", "O61", "race_other_text", "Synthetic test text", on("demographics_race")),
         cell("negative-onset", "O64 I1", "onset_ms", "-1", fixation),
         cell("negative-response-timestamp", "O65 I2", "response_ms", "-1", expectation),
-        cell("negative-offset", "O66", "offset_ms", "-1", fixation),
+        cell("negative-offset", "O66", "offset_ms", "-1", fixation_end),
         cell("negative-refresh-rate", "O67", "refresh_hz_est", "-60", first),
-        cell("incorrect-late-frame-count", "O68 I3", "late_frames", "-1", fixation),
+        cell("incorrect-late-frame-count", "O68 I3", "late_frames", "-1", fixation_end),
         cell("missing-user-agent", "O69 I5", "user_agent", "", first),
-        cell("zero-window-width", "O70", "window_width", "0", first),
-        cell("negative-window-height", "O71", "window_height", "-1", first),
-        cell("truncated-frame-intervals", "I3", "frame_intervals_ms", "[16.67]", fixation),
+        cell("zero-window-width", "O70", "window_width", "0", fixation),
+        cell("negative-window-height", "O71", "window_height", "-1", fixation),
+        cell("truncated-frame-intervals", "I3", "frame_intervals_ms", "[16.67]", fixation_end),
+        cell("truncated-refresh-sample", "I3", "refresh_samples_ms", "[16.67]", first),
         Fault("combined-trial-and-rating-faults", ("D5", "O12", "Q10"), combined(
             edit("response", "101", expectation), duplicate_row(at("expectation", 79)))),
     ]

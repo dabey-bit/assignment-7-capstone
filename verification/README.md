@@ -19,7 +19,7 @@ With the updated O20 and O21 rules, the original export gives 91 `PASS`, 3 `FAIL
 
 The first-run JSON has one entry for each D1–D16, Q1–Q23, O1–O71 and I1–I5. Each entry gives the input path, expected criterion, observed evidence, verdict, and any source or pilot follow-up. For O properties, the criterion starts with the column name and specifies which rows carry a value. The source is grouped under `check_design`, `check_presentation`, `output_fields`, and `check_instrumentation` in `check_a7.py`.
 
-The timing checks are ready for exports that include the timestamp and refresh fields already named in the spec. For I3, export `frame_intervals_ms` as a JSON array of positive millisecond intervals spanning the fixation onset estimate to the next screen's onset estimate. The checker compares the total with the logged duration within one refresh period and counts intervals above 1.5 refresh periods. It lists fixation trials with late intervals or out-of-tolerance duration. Source review still needs to trace the startup refresh sampling and establish the clock for onsets and responses.
+The checker reads the 60 startup intervals from `refresh_samples_ms` on the preload row. Each main expectation row supplies the end and `frame_intervals_ms` for its preceding fixation. The checker joins the rows by trial number, checks interval coverage, and lists trials with late intervals or a duration outside the one-refresh-period tolerance. These are software timing checks.
 
 The initial results on this page are archived in `df454aa`. The current checker includes the I3 correction prompted by the [deliberate fault corpus](../faults/README.md).
 

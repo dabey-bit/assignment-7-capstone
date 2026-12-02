@@ -517,6 +517,15 @@ def has_trial_number(row):
     return event(row) in TRIAL or event(row) == "attention_check" or (event(row) == "memory_check" and main(row))
 
 
+def fixation_end(row):
+    return event(row) == "expectation" and main(row)
+
+
+def from_main_start(session):
+    first = next((i for i, row in enumerate(session.rows) if event(row) == "fixation"), len(session.rows))
+    return lambda row: session.position[id(row)] >= first
+
+
 def slide_start(row):
     return 50 if event(row) in {"expectation", "end_measure"} else 0
 
@@ -550,8 +559,7 @@ def output_fields(s, run_kind):
     def text(value, _row):
         return text_value(value)
 
-    def timing(name, events, description, valid=None):
-        rows = any_row if events is None else on(*events)
+    def timing(name, rows, description, valid=None):
         return Field(name, rows, valid or numeric(0, convert=number), description, instrumentation=True)
 
     rt = numeric(0, convert=number)
@@ -628,14 +636,14 @@ def output_fields(s, run_kind):
         Field("race_other_text", on("demographics_race"), lambda _v, r: optional_text(r, "race_other_text", "race_ethnicity", "Other"), "Race or ethnicity row only, may be empty and must be empty for other choices.", may_be_blank=True),
         Field("success", on("preload", "fullscreen"), boolean, "Preload and fullscreen rows, true or false."),
         Field("slider_start", on(*SLIDER), relation(slide_start), "Slider rows, 50 for expectation/end measures and 0 for emotion/attention."),
-        timing("onset_ms", TIMED_SCREEN, "Timed screen rows, finite nonnegative timestamp in ms."),
-        timing("response_ms", TIMED_RESPONSE, "Timed single-response rows, finite nonnegative timestamp in ms."),
-        timing("offset_ms", {"fixation"}, "Fixation rows, finite nonnegative timestamp in ms."),
-        timing("refresh_hz_est", None, "All rows, positive finite estimated refresh rate in Hz.", lambda v, _r: number(v) is not None and number(v) > 0),
-        timing("late_frames", {"fixation"}, "Fixation rows, nonnegative integer count.", numeric(0)),
+        timing("onset_ms", on(*TIMED_SCREEN), "Timed screen rows, finite nonnegative timestamp in ms."),
+        timing("response_ms", on(*TIMED_RESPONSE), "Timed single-response rows, finite nonnegative timestamp in ms."),
+        timing("offset_ms", fixation_end, "Main expectation rows, finite nonnegative timestamp in ms for the preceding fixation offset."),
+        timing("refresh_hz_est", any_row, "All rows, positive finite estimated refresh rate in Hz.", lambda v, _r: number(v) is not None and number(v) > 0),
+        timing("late_frames", fixation_end, "Main expectation rows, nonnegative integer count for the preceding fixation.", numeric(0)),
         Field("user_agent", any_row, lambda v, _r: len(agents) == 1 and text_value(v), "All rows, constant nonempty user-agent text.", instrumentation=True, follow_up="Verify its origin and capture point in the deployed build or platform configuration."),
-        timing("window_width", None, "All rows, positive integer width in CSS pixels.", numeric(1)),
-        timing("window_height", None, "All rows, positive integer height in CSS pixels.", numeric(1)),
+        timing("window_width", from_main_start(s), "From the first fixation row onward, positive integer width in CSS pixels.", numeric(1)),
+        timing("window_height", from_main_start(s), "From the first fixation row onward, positive integer height in CSS pixels.", numeric(1)),
     ]
 
 
@@ -750,8 +758,9 @@ def monotonic_screen_onset(s, row, prior):
     if onset is None or onset < 0 or (prior is not None and prior > onset):
         return False
     if event(row) == "fixation":
-        offset = number(row.get("offset_ms"))
-        expected = number(s.related(row, "expectation").get("onset_ms"))
+        expectation = s.related(row, "expectation")
+        offset = number(expectation.get("offset_ms"))
+        expected = number(expectation.get("onset_ms"))
         return offset is not None and offset > onset and near(offset, expected, 0.001)
     return True
 
@@ -762,11 +771,15 @@ def response_agreement(row):
     return elapsed is not None and elapsed >= 0 and near(elapsed, rt, refresh_interval(row))
 
 
-def frame_match(row):
-    samples = intervals(row.get("frame_intervals_ms"))
-    period = refresh_interval(row)
-    duration = delta(row, "offset_ms")
-    count = integer(row.get("late_frames"))
+def fixation_duration(fixation, expectation):
+    return difference(number(expectation.get("offset_ms")), number(fixation.get("onset_ms")))
+
+
+def frame_match(fixation, expectation):
+    samples = intervals(expectation.get("frame_intervals_ms"))
+    period = refresh_interval(expectation)
+    duration = fixation_duration(fixation, expectation)
+    count = integer(expectation.get("late_frames"))
     return (samples is not None and period is not None and duration is not None and duration > 0
             and near(sum(samples), duration, period)
             and count == sum(sample > 1.5 * period for sample in samples))
@@ -774,11 +787,12 @@ def frame_match(row):
 
 def check_instrumentation(s):
     fixations = s.select("fixation")
+    pairs = [(row, s.related(row, "expectation")) for row in fixations]
     duration_columns = ("onset_ms", "offset_ms", "refresh_hz_est")
     duration_criterion = "Software inter-trial duration is 1250 ms ± one observed refresh interval."
     if timing_available(s, "Q9", duration_columns, duration_criterion):
-        rows = [row for row in fixations if not near(delta(row, "offset_ms"), 1250, refresh_interval(row))]
-        valid = [duration for row in fixations if (duration := delta(row, "offset_ms")) is not None]
+        rows = [row for row, end in pairs if not near(fixation_duration(row, end), 1250, refresh_interval(end))]
+        valid = [duration for row, end in pairs if (duration := fixation_duration(row, end)) is not None]
         detail = f"{len(fixations) - len(rows)}/{len(fixations)} fixation rows within tolerance."
         if valid:
             detail += f" Range {min(valid):.3f}–{max(valid):.3f} ms, median {median(valid):.3f} ms."
@@ -786,7 +800,7 @@ def check_instrumentation(s):
             detail += f" Check data rows {s.loc(rows)}."
         s.assert_("Q9", bool(fixations) and not rows, duration_criterion, detail,
                   "Review the 1250 ms no-keys configuration and observe the message. A hardware measurement is needed for physical display time.")
-    criterion = "Monotonic onset estimates for timed screens. Fixation offset equals the next expectation onset."
+    criterion = "Monotonic onset estimates for timed screens. The matching expectation row has the fixation offset and its own onset, which are equal."
     if timing_available(s, "I1", ("onset_ms", "offset_ms"), criterion):
         timed = s.select(TIMED_SCREEN)
         prior = {id(row): number(timed[index - 1].get("onset_ms")) if index else None for index, row in enumerate(timed)}
@@ -796,17 +810,20 @@ def check_instrumentation(s):
     if timing_available(s, "I2", ("response_ms", "onset_ms", "refresh_hz_est"), criterion):
         s.check_rows("I2", s.select(TIMED_RESPONSE), response_agreement, criterion,
                      "Review that event.timeStamp and the logged onset share the monotonic clock.")
-    criterion = ("One positive refresh estimate. Per-fixation intervals sum to the measured duration within one frame "
-                 "and reproduce the late-frame count using the 1.5-frame threshold.")
-    if timing_available(s, "I3", (*duration_columns, "late_frames", "frame_intervals_ms"), criterion):
+    criterion = ("One positive refresh estimate recomputed from 60 startup intervals. Per-fixation intervals cover the "
+                 "measured duration within one frame and reproduce the late-frame count using the 1.5-frame threshold.")
+    if timing_available(s, "I3", (*duration_columns, "late_frames", "frame_intervals_ms", "refresh_samples_ms"), criterion):
         rates = {number(row.get("refresh_hz_est")) for row in s.rows}
-        valid_rates = len(rates) == 1 and None not in rates and next(iter(rates)) > 0
-        bad = [row for row in fixations if not frame_match(row)]
-        anomalies = [row for row in fixations if (integer(row.get("late_frames")) or 0) > 0
-                     or not near(delta(row, "offset_ms"), 1250, refresh_interval(row))]
+        calibration = s.select(where=lambda row: not blank(row.get("refresh_samples_ms")))
+        samples = intervals(calibration[0].get("refresh_samples_ms")) if len(calibration) == 1 and event(calibration[0]) == "preload" else None
+        valid_rates = (len(rates) == 1 and None not in rates and next(iter(rates)) > 0 and samples is not None
+                       and len(samples) == 60 and math.isclose(next(iter(rates)), 1000 / median(samples), rel_tol=1e-6))
+        bad = [row for row, end in pairs if not frame_match(row, end)]
+        anomalies = [row for row, end in pairs if (integer(end.get("late_frames")) or 0) > 0
+                     or not near(fixation_duration(row, end), 1250, refresh_interval(end))]
         evidence = f"{len(fixations) - len(bad)}/{len(fixations)} fixation rows have matching interval coverage and late-frame counts."
         if not valid_rates:
-            evidence += " The session has missing, nonpositive or inconsistent refresh estimates."
+            evidence += " The session refresh estimate does not agree with 60 positive intervals on the preload row."
         if bad:
             evidence += f" Check data rows {s.loc(bad)}."
         if anomalies:
@@ -816,10 +833,13 @@ def check_instrumentation(s):
     s.add("I4", "UNDETERMINED", "Response time origins match the declared screen-specific origins.",
           "Values in the file alone cannot identify when the browser handlers started or stopped the clock.",
           "Review the deployed jsPsych version, slider and outcome plugins, and the custom first-move and memory handlers.")
-    criterion = "User agent and positive CSS pixel dimensions are present in the file."
+    criterion = "User agent on all rows and one positive window size in CSS pixels from the first fixation onward."
     if timing_available(s, "I5", ("user_agent", "window_width", "window_height"), criterion):
-        s.check_rows("I5", s.rows, lambda row: text_value(row.get("user_agent")) and bounds(row.get("window_width"), 1)
-                     and bounds(row.get("window_height"), 1), criterion,
+        active = from_main_start(s)
+        sizes = {(integer(row.get("window_width")), integer(row.get("window_height"))) for row in s.rows if active(row)}
+        s.check_rows("I5", s.rows, lambda row: text_value(row.get("user_agent")) and len(sizes) == 1 and (
+            bounds(row.get("window_width"), 1) and bounds(row.get("window_height"), 1) if active(row)
+            else blank(row.get("window_width")) and blank(row.get("window_height"))), criterion,
                      "Confirm the metadata were captured at main-task start.")
 
 

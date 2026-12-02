@@ -26,6 +26,9 @@ class CheckerTest(unittest.TestCase):
     def edit(self, event, **fields):
         self.session.select(event)[0].update(fields)
 
+    def edit_fixation_end(self, **fields):
+        self.session.select("expectation", a7.main)[0].update(fields)
+
     def test_baseline_covers_every_spec_id(self):
         properties = set(re.findall(r"^\| ([DQOI]\d+) \|", (ROOT / "spec.md").read_text(encoding="utf-8"), re.M))
         verdicts = self.verdicts()
@@ -99,21 +102,8 @@ class CheckerTest(unittest.TestCase):
         self.assertEqual(verdicts["Q9"], "UNDETERMINED")
 
     def add_synthetic_timing(self):
-        names = {"onset_ms", "offset_ms", "response_ms", "late_frames", "frame_intervals_ms",
-                 "refresh_hz_est", "window_width", "window_height"}
-        self.session.columns.update(names)
-        tick = 0
-        for row in self.session.rows:
-            row.update(dict.fromkeys(names, ""))
-            row.update(refresh_hz_est="60", window_width="1280", window_height="800")
-            label = a7.event(row)
-            if label in a7.TIMED_SCREEN:
-                row["onset_ms"] = str(tick)
-            if label in a7.TIMED_RESPONSE:
-                row["response_ms"] = str(tick + float(row["memory_rt" if label == "memory_check" else "rt"]))
-            if label == "fixation":
-                row.update(offset_ms=str(tick + 1250), late_frames="0", frame_intervals_ms=json.dumps([1000/60]*75))
-            tick += 1250 if label == "fixation" else 2000
+        columns, rows = faults.synthetic_base()
+        self.session = a7.Session(BASELINE, columns, rows)
 
     def test_instrumented_values_and_tolerance(self):
         self.add_synthetic_timing()
@@ -123,7 +113,7 @@ class CheckerTest(unittest.TestCase):
 
     def test_swapped_timestamps_and_a_late_frame(self):
         self.add_synthetic_timing()
-        self.edit("fixation", offset_ms="1", frame_intervals_ms="[16.7, 25.1]")
+        self.edit_fixation_end(offset_ms="1", frame_intervals_ms="[16.7, 25.1]")
         self.edit("memory_check", response_ms="1")
         verdicts = self.verdicts()
         for pid in ("Q9", "I1", "I2", "I3"):
@@ -131,7 +121,7 @@ class CheckerTest(unittest.TestCase):
 
     def test_truncated_frame_series_fails_with_the_right_count(self):
         self.add_synthetic_timing()
-        self.edit("fixation", frame_intervals_ms="[16.67]")
+        self.edit_fixation_end(frame_intervals_ms="[16.67]")
         verdicts = self.verdicts()
         self.assertEqual(verdicts["Q9"], "PASS")
         self.assertEqual(verdicts["O68"], "PASS")
@@ -139,11 +129,25 @@ class CheckerTest(unittest.TestCase):
 
     def test_full_frame_series_can_include_a_correctly_reported_late_frame(self):
         self.add_synthetic_timing()
-        self.edit("fixation", frame_intervals_ms=json.dumps([26] + [1000/60]*74), late_frames="1")
+        self.edit_fixation_end(frame_intervals_ms=json.dumps([26] + [1000 / 60] * 74), late_frames="1")
         verdicts = self.verdicts()
         self.assertEqual(verdicts["I3"], "PASS")
         result = next(result for result in self.session.results if result.property_id == "I3")
         self.assertIn("Timing audit trial numbers: 1.", result.evidence)
+
+    def test_new_offset_rejects_fabricated_expectation_boundary(self):
+        self.add_synthetic_timing()
+        self.edit_fixation_end(offset_ms="90000")
+        verdicts = self.verdicts()
+        self.assertEqual(verdicts["I1"], "FAIL")
+        self.assertEqual(verdicts["O66"], "PASS")
+
+    def test_window_size_is_recorded_only_from_main_task(self):
+        self.add_synthetic_timing()
+        self.edit("fullscreen", window_width="1280", window_height="800")
+        verdicts = self.verdicts()
+        for pid in ("I5", "O70", "O71"):
+            self.assertEqual(verdicts[pid], "FAIL", pid)
 
     def test_cli_writes_results_and_exits_nonzero_on_failures(self):
         with tempfile.TemporaryDirectory() as directory:

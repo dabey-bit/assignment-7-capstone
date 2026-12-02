@@ -8,7 +8,7 @@ The files in this folder are deliberately edited test fixtures. The original [DE
 
 Run `python -B -X utf8 generate_faults.py` from the repository root. It regenerates every CSV, runs the checker on each one, and exits nonzero if an intended failure is missed. Use `python -B -X utf8 check_a7.py faults/missing-fixation.csv` to inspect one fixture. Data row numbers count from 1 after the header.
 
-The replay covered 78 fault files for 106 checks that can return PASS. It found a targeted failure for 106 checks. Files with any undetected target: 0.
+The replay covered 79 fault files for 106 checks that can return PASS. It found a targeted failure for 106 checks. Files with any undetected target: 0.
 
 Every fault uses `base_synthetic.csv` as its base. The [JSON report](detection.json) lists all actual failures, including side effects beyond the intended IDs.
 
@@ -32,7 +32,7 @@ Every fault uses `base_synthetic.csv` as its base. The [JSON report](detection.j
 | [opening-event-order.csv](opening-event-order.csv) | Swapped data row 3 (`welcome`) and data row 4 (`instruction`) without changing their logged indices. | Q2, O12 | None |
 | [invalid-break-section.csv](invalid-break-section.csv) | Set `section_number` on data row 78 (`section_break`) from `'1'` to `'8'`. | Q6, Q17, O17 | None |
 | [missing-fixation.csv](missing-fixation.csv) | Removed data row 39 (`fixation`). | Q8 | None |
-| [slow-fixation.csv](slow-fixation.csv) | Set `offset_ms` on data row 39 (`fixation`) from `'77250'` to `'77285.0'`. | Q9 | None |
+| [slow-fixation.csv](slow-fixation.csv) | Set `offset_ms` on data row 40 (`expectation`) from `'77250'` to `'77285.0'`. | Q9 | None |
 | [wrong-slider-start.csv](wrong-slider-start.csv) | Set `slider_start` on data row 8 (`expectation`) from `'50'` to `'49'`. | Q10, O63 | None |
 | [wrong-post-outcome-banner.csv](wrong-post-outcome-banner.csv) | Set `received_help` on data row 28 (`emotion_rating`) from `'true'` to `'false'`. | Q11, O33 | None |
 | [outcome-response-too-early.csv](outcome-response-too-early.csv) | Set `rt` on data row 9 (`outcome`) from `'596'` to `'299'`. | Q13, O21 | None |
@@ -84,11 +84,12 @@ Every fault uses `base_synthetic.csv` as its base. The [JSON report](detection.j
 | [unexpected-other-race-text.csv](unexpected-other-race-text.csv) | Set `race_other_text` on data row 374 (`demographics_race`) from `''` to `'Synthetic test text'`. | O61 | None |
 | [negative-onset.csv](negative-onset.csv) | Set `onset_ms` on data row 39 (`fixation`) from `'76000'` to `'-1'`. | O64, I1 | None |
 | [negative-response-timestamp.csv](negative-response-timestamp.csv) | Set `response_ms` on data row 8 (`expectation`) from `'14171.0'` to `'-1'`. | O65, I2 | None |
-| [negative-offset.csv](negative-offset.csv) | Set `offset_ms` on data row 39 (`fixation`) from `'77250'` to `'-1'`. | O66 | None |
+| [negative-offset.csv](negative-offset.csv) | Set `offset_ms` on data row 40 (`expectation`) from `'77250'` to `'-1'`. | O66 | None |
 | [negative-refresh-rate.csv](negative-refresh-rate.csv) | Set `refresh_hz_est` on data row 1 (`preload`) from `'60'` to `'-60'`. | O67 | None |
-| [incorrect-late-frame-count.csv](incorrect-late-frame-count.csv) | Set `late_frames` on data row 39 (`fixation`) from `'0'` to `'-1'`. | O68, I3 | None |
+| [incorrect-late-frame-count.csv](incorrect-late-frame-count.csv) | Set `late_frames` on data row 40 (`expectation`) from `'0'` to `'-1'`. | O68, I3 | None |
 | [missing-user-agent.csv](missing-user-agent.csv) | Set `user_agent` on data row 1 (`preload`) from `'Synthetic A7 test browser'` to `''`. | O69, I5 | None |
-| [zero-window-width.csv](zero-window-width.csv) | Set `window_width` on data row 1 (`preload`) from `'1280'` to `'0'`. | O70 | None |
-| [negative-window-height.csv](negative-window-height.csv) | Set `window_height` on data row 1 (`preload`) from `'800'` to `'-1'`. | O71 | None |
-| [truncated-frame-intervals.csv](truncated-frame-intervals.csv) | Set `frame_intervals_ms` on data row 39 (`fixation`) from `<value with 451 characters>` to `'[16.67]'`. | I3 | None |
+| [zero-window-width.csv](zero-window-width.csv) | Set `window_width` on data row 39 (`fixation`) from `'1280'` to `'0'`. | O70 | None |
+| [negative-window-height.csv](negative-window-height.csv) | Set `window_height` on data row 39 (`fixation`) from `'800'` to `'-1'`. | O71 | None |
+| [truncated-frame-intervals.csv](truncated-frame-intervals.csv) | Set `frame_intervals_ms` on data row 40 (`expectation`) from `<value with 451 characters>` to `'[16.67]'`. | I3 | None |
+| [truncated-refresh-sample.csv](truncated-refresh-sample.csv) | Set `refresh_samples_ms` on data row 1 (`preload`) from `<value with 1141 characters>` to `'[16.67]'`. | I3 | None |
 | [combined-trial-and-rating-faults.csv](combined-trial-and-rating-faults.csv) | Set `response` on data row 8 (`expectation`) from `'55'` to `'101'`. Duplicated data row 355 (`expectation`) immediately after the original. | D5, O12, Q10 | None |
