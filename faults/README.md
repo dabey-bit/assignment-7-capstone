@@ -2,13 +2,13 @@
 
 The files in this folder are deliberately edited test fixtures. The original [DEMO CSV](../data/demo_baseline_02.csv) stays in `data/`.
 
-[base_synthetic.csv](base_synthetic.csv) keeps the DEMO trial sequence. It corrects the known practice name and rate, clears the nine out-of-spec Space responses and the fullscreen RT, and keeps the checker columns. It adds an artificial 60 Hz clock, fixation frame intervals, and window dimensions, and uses a placeholder browser string. The generated values are for testing the checker. Use the real DEMO CSV for observations about the original build.
+[base_synthetic.csv](base_synthetic.csv) keeps the DEMO trial sequence. It corrects the known practice name and rate and keeps the checker columns, including the Space responses and fullscreen RT from the original export. It adds an artificial 60 Hz clock, fixation frame intervals, and window dimensions, and uses a placeholder browser string. Use the real DEMO CSV for observations about the original build.
 
 ## Verify the corpus
 
 Run `python -B -X utf8 generate_faults.py` from the repository root. It regenerates every CSV, runs the checker on each one, and exits nonzero if an intended failure is missed. Use `python -B -X utf8 check_a7.py faults/missing-fixation.csv` to inspect one fixture. Data row numbers count from 1 after the header.
 
-The replay covered 76 fault files for 106 checks that can return PASS. It found a targeted failure for 106 checks. Files with any undetected target: 0.
+The replay covered 78 fault files for 106 checks that can return PASS. It found a targeted failure for 106 checks. Files with any undetected target: 0.
 
 Every fault uses `base_synthetic.csv` as its base. The [JSON report](detection.json) lists all actual failures, including side effects beyond the intended IDs.
 
@@ -37,6 +37,8 @@ Every fault uses `base_synthetic.csv` as its base. The [JSON report](detection.j
 | [wrong-post-outcome-banner.csv](wrong-post-outcome-banner.csv) | Set `received_help` on data row 28 (`emotion_rating`) from `'true'` to `'false'`. | Q11, O33 | None |
 | [outcome-response-too-early.csv](outcome-response-too-early.csv) | Set `rt` on data row 9 (`outcome`) from `'596'` to `'299'`. | Q13, O21 | None |
 | [below-maximum-attention-response.csv](below-maximum-attention-response.csv) | Set `response` on data row 86 (`attention_check`) from `'100'` to `'99'`. | Q16, O20, O49 | None |
+| [unexpected-break-key.csv](unexpected-break-key.csv) | Set `response` on data row 78 (`section_break`) from `' '` to `'Enter'`. | O20 | None |
+| [missing-fullscreen-rt.csv](missing-fullscreen-rt.csv) | Set `rt` on data row 2 (`fullscreen`) from `'6662'` to `''`. | O21 | None |
 | [unknown-end-measure.csv](unknown-end-measure.csv) | Set `item` on data row 363 (`end_measure`) from `'strategy_feel'` to `'unrecognized'`. | Q18, O57 | None |
 | [blank-open-ended-answer.csv](blank-open-ended-answer.csv) | Set `emotion_basis` on data row 371 (`open_ended`) from `'Scripted baseline test response.'` to `'   '`. | Q19, O58 | None |
 | [blank-age.csv](blank-age.csv) | Set `age` on data row 372 (`demographics_age`) from `'30'` to `''`. | Q20, O59 | None |

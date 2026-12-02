@@ -6,12 +6,14 @@ I ran the checker on `data/demo_baseline_02.csv`, the original export of the com
 
 | Property | First-run evidence | Follow-up |
 |---|---|---|
-| D14, O6, O7 | All 15 practice rows log the main partner's initials and help rate. The spec calls for `Z.I.` and `0.50`. The practice order and trial count matched. | Review the global data properties and per-trial tags in jsPsych. Check that a fix changes the exported labels without changing the partner shown on screen. |
-| O20 | Nine rows outside the spec's response list contain a Space response. They are the slider example, partner introduction, and seven breaks. | Record a spec decision about including those jsPsych responses in O20. |
-| O21 | The fullscreen plugin supplies `rt` on its row, outside the list in O21. | Record a spec decision about including fullscreen `rt` in O21. |
+| D14, O6, O7 | All 15 practice rows log the main partner's initials and help rate. The spec calls for `Z.I.` and `0.50`. The practice order and trial count matched. | The source now sets the partner fields on each row. Confirm the corrected values in a new Cognition.run export. |
+| O20 | Nine rows outside the spec's response list contain a Space response. They are the slider example, partner introduction, and seven breaks. | O20 now includes those three screen types. |
+| O21 | The fullscreen plugin supplies `rt` on its row, outside the list in O21. | O21 now includes the fullscreen RT when the prompt is submitted. |
 | Q9, I1–I3, I5 | The baseline export lacks onset, response and offset timestamps, the refresh estimate, frame intervals, and window dimensions. Cognition.run supplies `user_agent`. | Collect instrumented exports for software timing and verify where the browser metadata come from. |
 
 The first run gave 89 `PASS`, 5 `FAIL`, 6 `PILOT`, and 15 `UNDETERMINED` across 115 properties. A `PASS` covers the specific criterion in the result. If a property includes a screen or source claim, check the separate `follow_up` entry before marking it settled.
+
+With the updated O20 and O21 rules, the original export gives 91 `PASS`, 3 `FAIL`, 6 `PILOT`, and 15 `UNDETERMINED`. The three remaining failures are the original practice metadata. The archived first-run output still shows all five initial findings.
 
 ## Property mapping
 

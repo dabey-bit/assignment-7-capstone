@@ -26,11 +26,13 @@ class CheckerTest(unittest.TestCase):
     def edit(self, event, **fields):
         self.session.select(event)[0].update(fields)
 
-    def test_first_run_covers_every_spec_id(self):
+    def test_baseline_covers_every_spec_id(self):
         properties = set(re.findall(r"^\| ([DQOI]\d+) \|", (ROOT / "spec.md").read_text(encoding="utf-8"), re.M))
         verdicts = self.verdicts()
         self.assertEqual(properties, set(verdicts))
-        self.assertEqual({key for key, value in verdicts.items() if value == "FAIL"}, {"D14", "O6", "O7", "O20", "O21"})
+        self.assertEqual({key for key, value in verdicts.items() if value == "FAIL"}, {"D14", "O6", "O7"})
+        self.assertEqual(verdicts["O20"], "PASS")
+        self.assertEqual(verdicts["O21"], "PASS")
         self.assertEqual(verdicts["O69"], "PASS")
         self.assertEqual(verdicts["I5"], "UNDETERMINED")
 
@@ -51,6 +53,25 @@ class CheckerTest(unittest.TestCase):
         verdicts = self.verdicts()
         for pid in ("D11", "D12", "Q16", "O48", "O49"):
             self.assertEqual(verdicts[pid], "FAIL", pid)
+
+    def test_navigation_rows_require_a_space_response(self):
+        self.edit("slider_example", response="Enter")
+        self.edit("partner_intro", response="")
+        self.edit("section_break", response="Enter")
+        self.assertEqual(self.verdicts()["O20"], "FAIL")
+        result = next(result for result in self.session.results if result.property_id == "O20")
+        self.assertIn("Invalid value or relationship on 2 rows", result.evidence)
+        self.assertIn("Missing on 1 rows", result.evidence)
+
+    def test_successful_fullscreen_requires_response_time(self):
+        self.edit("fullscreen", rt="")
+        self.assertEqual(self.verdicts()["O21"], "FAIL")
+
+    def test_skipped_fullscreen_has_no_response_time(self):
+        self.edit("fullscreen", success="false", rt="")
+        verdicts = self.verdicts()
+        self.assertEqual(verdicts["Q1"], "FAIL")
+        self.assertEqual(verdicts["O21"], "PASS")
 
     def test_empty_optional_text_and_unexpected_text(self):
         self.edit("demographics_gender", gender_self_describe="Test text")
@@ -132,7 +153,7 @@ class CheckerTest(unittest.TestCase):
                 status = a7.main_cli([str(BASELINE), "--json", str(output)])
             self.assertEqual(status, 1)
             report = json.loads(output.read_text(encoding="utf-8"))
-            self.assertEqual(report["summary"]["FAIL"], 5)
+            self.assertEqual(report["summary"]["FAIL"], 3)
             self.assertEqual(report["design_cells_by_file"]["feel/high"], 1)
             self.assertIn("D14 FAIL", console.getvalue())
 

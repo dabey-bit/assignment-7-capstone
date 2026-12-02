@@ -3,7 +3,7 @@
   "synthetic_base": "base_synthetic.csv",
   "pass_capable_checks": 106,
   "checks_with_detected_faults": 106,
-  "fault_files": 76,
+  "fault_files": 78,
   "files_with_missed_targets": 0,
   "results": [
     {
@@ -236,7 +236,8 @@
         "Q1"
       ],
       "actual_fail": [
-        "Q1"
+        "Q1",
+        "O21"
       ],
       "missed": []
     },
@@ -355,6 +356,30 @@
         "Q16",
         "O20",
         "O49"
+      ],
+      "missed": []
+    },
+    {
+      "file": "unexpected-break-key.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `response` on data row 78 (`section_break`) from `' '` to `'Enter'`.",
+      "expected_fail": [
+        "O20"
+      ],
+      "actual_fail": [
+        "O20"
+      ],
+      "missed": []
+    },
+    {
+      "file": "missing-fullscreen-rt.csv",
+      "base": "base_synthetic.csv",
+      "change": "Set `rt` on data row 2 (`fullscreen`) from `'6662'` to `''`.",
+      "expected_fail": [
+        "O21"
+      ],
+      "actual_fail": [
+        "O21"
       ],
       "missed": []
     },

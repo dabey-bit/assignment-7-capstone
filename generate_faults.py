@@ -41,10 +41,6 @@ def synthetic_base():
         label = checker.event(row)
         if checker.practice(row):
             row.update(partner_name="Z.I.", partner_help_rate="0.50")
-        if label in {"slider_example", "partner_intro", "section_break"}:
-            row["response"] = ""
-        if label == "fullscreen":
-            row["rt"] = ""
         row.update(refresh_hz_est="60", window_width="1280", window_height="800",
                    user_agent="Synthetic A7 test browser")
         if label in checker.TIMED_SCREEN:
@@ -184,6 +180,8 @@ def cases():
         cell("wrong-post-outcome-banner", "Q11 O33", "received_help", flip, post),
         cell("outcome-response-too-early", "Q13 O21", "rt", "299", outcome),
         cell("below-maximum-attention-response", "Q16 O20 O49", "response", "99", attention),
+        cell("unexpected-break-key", "O20", "response", "Enter", on("section_break")),
+        cell("missing-fullscreen-rt", "O21", "rt", "", on("fullscreen")),
         cell("unknown-end-measure", "Q18 O57", "item", "unrecognized", on("end_measure")),
         cell("blank-open-ended-answer", "Q19 O58", "emotion_basis", "   ", on("open_ended")),
         cell("blank-age", "Q20 O59", "age", "", on("demographics_age")),
@@ -292,7 +290,7 @@ def write_readme(destination, report):
     lines = [
         "# Assignment 7 fault files", "",
         "The files in this folder are deliberately edited test fixtures. The original [DEMO CSV](../data/demo_baseline_02.csv) stays in `data/`.", "",
-        "[base_synthetic.csv](base_synthetic.csv) keeps the DEMO trial sequence. It corrects the known practice name and rate, clears the nine out-of-spec Space responses and the fullscreen RT, and keeps the checker columns. It adds an artificial 60 Hz clock, fixation frame intervals, and window dimensions, and uses a placeholder browser string. The generated values are for testing the checker. Use the real DEMO CSV for observations about the original build.", "",
+        "[base_synthetic.csv](base_synthetic.csv) keeps the DEMO trial sequence. It corrects the known practice name and rate and keeps the checker columns, including the Space responses and fullscreen RT from the original export. It adds an artificial 60 Hz clock, fixation frame intervals, and window dimensions, and uses a placeholder browser string. Use the real DEMO CSV for observations about the original build.", "",
         "## Verify the corpus", "",
         "Run `python -B -X utf8 generate_faults.py` from the repository root. It regenerates every CSV, runs the checker on each one, and exits nonzero if an intended failure is missed. Use `python -B -X utf8 check_a7.py faults/missing-fixation.csv` to inspect one fixture. Data row numbers count from 1 after the header.", "",
         f"The replay covered {report['fault_files']} fault files for {report['pass_capable_checks']} checks that can return PASS. "

@@ -20,7 +20,8 @@ SLIDER = {"expectation", "emotion_rating", "attention_check", "end_measure"}
 SURVEY = {"comprehension_check", "demographics_gender", "demographics_race"}
 TIMED_RESPONSE = {"expectation", "emotion_rating", "outcome", "memory_check", "attention_check"}
 TIMED_SCREEN = TRIAL | {"memory_check", "attention_check"}
-RT_EVENTS = SLIDER | SURVEY | {"outcome", "slider_example", "partner_intro", "section_break"}
+SPACE_RESPONSE = {"outcome", "slider_example", "partner_intro", "section_break"}
+RT_EVENTS = SLIDER | SURVEY | SPACE_RESPONSE
 END_ITEMS = (
     "strategy_feel", "strategy_detached", "attention_outcomes", "attention_feelings",
     "mental_demand", "effort", "strategy_mental_effort", "strategy_success",
@@ -583,8 +584,8 @@ def output_fields(s, run_kind):
         Field("section_number", on(*(TRIAL | {"memory_check", "attention_check", "section_break"})), section_value, "Trial, memory, attention and break rows, 0 in practice and 1–8 otherwise, matching trial number when present."),
         Field("is_probe", on(*TRIAL), lambda v, r: trial_number(r) is not None and flag(v) is (trial_number(r) >= 3 if practice(r) else trial_number(r) % 5 == 0), "Trial rows, true only for practice trials 3 and 4 and every fifth main trial."),
         Field("is_practice", on(*(TRIAL | {"memory_check"})), lambda v, r: flag(v) is not None and (flag(v) is (integer(r.get("section_number")) == 0)), "Trial and memory rows, boolean matching section 0 versus sections 1–8."),
-        Field("response", on(*(SLIDER | SURVEY | {"outcome"})), response_value, "Ratings and attention: bounded integers. Outcome: one literal space. Survey: the defined JSON answer object."),
-        Field("rt", on(*RT_EVENTS), lambda v, r: bounds(v, 300 if event(r) == "outcome" else 0, convert=number), "Specified sliders, outcomes, surveys, slider example, partner intro and breaks. Nonnegative ms, at least 300 ms for outcomes."),
+        Field("response", on(*(SLIDER | SURVEY | SPACE_RESPONSE)), response_value, "Bounded integers on sliders, one literal space on outcome, slider example, partner intro and breaks, or the defined JSON answer object on survey rows."),
+        Field("rt", has_rt, lambda v, r: bounds(v, 300 if event(r) == "outcome" else 0, convert=number), "Sliders, outcomes, surveys, slider example, partner intro, breaks and successful fullscreen. Nonnegative ms, at least 300 ms for outcomes."),
         Field("first_move_rt", on(*SLIDER), lambda v, r: number(r.get("rt")) is not None and bounds(v, 0, number(r.get("rt")), number), "Slider rows, ms between zero and rt."),
         Field("outcome", outcome_or_post, lambda v, r: binary(v, r) and (not post(r) or equals(v, copied(s, r, "outcome", "outcome"))), "Outcome and post-emotion rows, 0/1 and post row agrees with outcome row."),
         Field("expectation", outcome_or_post, relation(lambda r: copied(s, r, "expectation", "response")), "Outcome and post-emotion rows, copied from the trial's expectation response."),
@@ -651,11 +652,15 @@ def response_value(value, row):
     label = event(row)
     if label in SURVEY:
         return survey_response(row)
-    if label == "outcome":
+    if label in SPACE_RESPONSE:
         return value == " "
     low, high = {"expectation": (0, 100), "emotion_rating": (-100, 100),
                  "attention_check": (100, 100), "end_measure": (0, 100)}[label]
     return bounds(value, low, high)
+
+
+def has_rt(row):
+    return event(row) in RT_EVENTS or (event(row) == "fullscreen" and flag(row.get("success")) is True)
 
 
 def memory_number(row):
