@@ -18,4 +18,4 @@ Use one complete Cognition.run CSV per session. Test mode allows URL overrides. 
 
 ## What’s left
 
-I still need to resolve the export discrepancies, add browser timing logs, and test the updated DEMO with the quiet run, muted-video run, and human pilot. [Build log](build_log.md)
+I still need to resolve the export discrepancies, add browser timing logs, and test the updated DEMO with the quiet run, muted-video run, and human pilot.
