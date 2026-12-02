@@ -48,8 +48,124 @@ const jsPsych = initJsPsych({
   on_trial_start: () => {
     const c = document.querySelector('.jspsych-content');
     if (c) c.classList.remove('text-page');
-  }
+  },
+  on_trial_finish: saveBrowserTiming
 });
+
+// ============ BROWSER TIMING ============
+
+const TIMED_SCREENS = new Set([
+  'fixation', 'expectation', 'emotion_rating', 'outcome', 'typing_task', 'memory_check', 'attention_check'
+]);
+const TIMED_RESPONSES = new Set(['expectation', 'emotion_rating', 'outcome', 'memory_check', 'attention_check']);
+let activeTiming = null;
+let pendingFixation = null;
+let refreshPeriod = null;
+let mainWindowSize = null;
+
+function measureRefreshIntervals() {
+  return new Promise(resolve => {
+    const intervals = [];
+    let previous = null;
+    let request;
+    const timeout = setTimeout(() => {
+      cancelAnimationFrame(request);
+      resolve(null);
+    }, 5000);
+    function sample(timestamp) {
+      if (previous !== null && timestamp > previous) intervals.push(timestamp - previous);
+      previous = timestamp;
+      if (intervals.length === 60) {
+        clearTimeout(timeout);
+        resolve(intervals);
+      } else {
+        request = requestAnimationFrame(sample);
+      }
+    }
+    request = requestAnimationFrame(sample);
+  });
+}
+
+function appendFrame(fixation, timestamp) {
+  if (timestamp > fixation.lastFrame) {
+    fixation.intervals.push(timestamp - fixation.lastFrame);
+    fixation.lastFrame = timestamp;
+  }
+}
+
+function clearPendingFixation() {
+  if (pendingFixation) {
+    cancelAnimationFrame(pendingFixation.request);
+    pendingFixation = null;
+  }
+}
+
+function startBrowserTiming(data) {
+  const timing = { onset: null, response: null, fixation: null };
+  activeTiming = timing;
+  if (data.event === 'fixation') {
+    clearPendingFixation();
+    if (!mainWindowSize) {
+      mainWindowSize = { window_width: window.innerWidth, window_height: window.innerHeight };
+    }
+  }
+  timing.request = requestAnimationFrame(timestamp => {
+    timing.request = null;
+    timing.onset = timestamp;
+    if (data.event === 'fixation') {
+      const fixation = { trialNumber: data.trial_number, lastFrame: timestamp, intervals: [] };
+      function sample(nextTimestamp) {
+        appendFrame(fixation, nextTimestamp);
+        fixation.request = requestAnimationFrame(sample);
+      }
+      fixation.request = requestAnimationFrame(sample);
+      pendingFixation = fixation;
+    } else if (data.event === 'expectation' && !data.is_practice && pendingFixation) {
+      const fixation = pendingFixation;
+      clearPendingFixation();
+      if (fixation.trialNumber === data.trial_number) {
+        appendFrame(fixation, timestamp);
+        timing.fixation = fixation.intervals;
+      }
+    }
+  });
+  if (data.event === 'outcome') {
+    document.addEventListener('keydown', recordOutcomeResponse, true);
+  }
+}
+
+function recordTimedResponse(event) {
+  if (activeTiming && Number.isFinite(event.timeStamp) && event.timeStamp >= 0) {
+    activeTiming.response = event.timeStamp;
+  }
+}
+
+function recordOutcomeResponse(event) {
+  // The plugin still decides which Space press qualifies. Capture before its
+  // listener so the accepted key's timestamp is available when the row saves.
+  if (event.key === ' ') recordTimedResponse(event);
+}
+
+function saveBrowserTiming(data) {
+  if (mainWindowSize) Object.assign(data, mainWindowSize);
+  if (!activeTiming) return;
+  const timing = activeTiming;
+  activeTiming = null;
+  if (timing.request !== null) cancelAnimationFrame(timing.request);
+  if (data.event === 'outcome') document.removeEventListener('keydown', recordOutcomeResponse, true);
+  if (data.event === 'expectation' && !data.is_practice) clearPendingFixation();
+
+  data.onset_ms = timing.onset;
+  if (TIMED_RESPONSES.has(data.event)) data.response_ms = timing.response;
+  if (timing.fixation) {
+    // The fixation row was already sent. Save its end and intervals on the
+    // following expectation row with the same trial number.
+    data.offset_ms = timing.onset;
+    data.frame_intervals_ms = JSON.stringify(timing.fixation);
+    data.late_frames = refreshPeriod === null ? null :
+      timing.fixation.filter(interval => interval > 1.5 * refreshPeriod).length;
+  }
+}
 
 // ============ CONFIGURATION ============
 
@@ -327,6 +443,7 @@ function sliderOnLoad() {
     const btn = document.getElementById('jspsych-html-slider-response-next');
     if (btn && !btn.disabled) {
       clearSpaceHandler();
+      recordTimedResponse(e);
       btn.click();
     }
   });
@@ -636,9 +753,10 @@ function memory_check(person, check_num, after_trial_in_partner, ctxTags, is_pra
       const t0 = performance.now();
       const btns = document.querySelectorAll('.memory-btn');
       let done = false;
-      btns.forEach(b => b.addEventListener('click', function () {
+      btns.forEach(b => b.addEventListener('click', function (event) {
         if (done) return;
         done = true;
+        recordTimedResponse(event);
         const choice = this.getAttribute('data-choice');
         const truth = getState(person.key).outcomes[target];
         const correct_answer = truth === 1 ? 'yes' : (truth === 0 ? 'no' : null);
@@ -1419,6 +1537,24 @@ for (const trial of timeline) {
     partner_help_rate: partner.help_prob,
     ...trial.data
   };
+  if (TIMED_SCREENS.has(trial.data.event)) {
+    const load = trial.on_load;
+    trial.on_load = function () {
+      startBrowserTiming(trial.data);
+      if (load) load.call(this);
+    };
+  }
 }
 
-jsPsych.run(timeline);
+measureRefreshIntervals().then(intervals => {
+  if (intervals) {
+    const sorted = [...intervals].sort((a, b) => a - b);
+    refreshPeriod = (sorted[29] + sorted[30]) / 2;
+    preload.data.refresh_samples_ms = JSON.stringify(intervals);
+  }
+  jsPsych.data.addProperties({
+    refresh_hz_est: refreshPeriod === null ? null : 1000 / refreshPeriod,
+    user_agent: navigator.userAgent
+  });
+  return jsPsych.run(timeline);
+});
