@@ -1,16 +1,16 @@
 # Assignment 7 fault files
 
-The files in this folder are deliberately edited test fixtures. The original [DEMO CSV](../data/superseded/demo_baseline_02.csv) is in `data/superseded/`.
+I edited copies of the [original DEMO CSV](../data/superseded/demo_baseline_02.csv) to test the checker.
 
-[base_synthetic.csv](base_synthetic.csv) keeps the DEMO trial sequence. It corrects the known practice name and rate and keeps the checker columns, including the Space responses and fullscreen RT from the original export. It adds an artificial 60 Hz clock, fixation frame intervals, and window dimensions, and uses a placeholder browser string. Use the real DEMO CSV for observations about the original build.
+[base_synthetic.csv](base_synthetic.csv) keeps the trial sequence, corrects the practice metadata, and adds synthetic timing, dimensions, and a browser label. These values test the checker. The original export supplies the build evidence.
 
 ## Verify the corpus
 
-Run `python -B -X utf8 generate_faults.py` from the repository root. It regenerates every CSV, runs the checker on each one, and exits nonzero if an intended failure is missed. Use `python -B -X utf8 check_a7.py faults/missing-fixation.csv` to inspect one fixture. Data row numbers count from 1 after the header.
+Run `python -B -X utf8 generate_faults.py` from the project folder. It rebuilds the CSVs, checks every fault, and exits nonzero if a planned failure is missed. To check one file, run `python -B -X utf8 check_a7.py faults/missing-fixation.csv`. Row numbers start at 1 after the header.
 
 The replay covered 79 fault files for 106 checks that can return PASS. It found a targeted failure for 106 checks. Files with any undetected target: 0.
 
-Every fault uses `base_synthetic.csv` as its base. The [JSON report](detection.json) lists all actual failures, including side effects beyond the intended IDs.
+Every fault starts from `base_synthetic.csv`. The [JSON report](detection.json) lists all detected failures.
 
 | Fault file | Deliberate change | Expected FAIL | Missed |
 | --- | --- | --- | --- |

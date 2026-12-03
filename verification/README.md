@@ -1,6 +1,6 @@
 # First checker run
 
-I ran the checker on the original 375-row, scripted Feel/high-help DEMO export. It ended with the debrief. Predictions are in `bdbea98` and the export first appeared at `data/demo_baseline_02.csv` in `5fdd1a4`. The [archived export](../data/superseded/demo_baseline_02.csv), [console log](first_run.txt), and [JSON output](first_run.json) preserve the first run.
+I checked the original 375-row Feel/high DEMO export after recording predictions in `bdbea98`. The export is in `5fdd1a4`. [Archived CSV](../data/superseded/demo_baseline_02.csv) · [First console log](first_run.txt) · [First JSON results](first_run.json)
 
 ## What the checker found
 
@@ -11,15 +11,15 @@ I ran the checker on the original 375-row, scripted Feel/high-help DEMO export. 
 | O21 | The fullscreen plugin supplies `rt` on its row, outside the list in O21. | O21 now includes the fullscreen RT when the prompt is submitted. |
 | Q9, I1–I3, I5 | The baseline export lacks onset, response and offset timestamps, the refresh estimate, frame intervals, and window dimensions. Cognition.run supplies `user_agent`. | Collect instrumented exports for software timing and verify where the browser metadata come from. |
 
-The first run gave 89 `PASS`, 5 `FAIL`, 6 `PILOT`, and 15 `UNDETERMINED` across 115 properties. A `PASS` covers the specific criterion in the result. If a property includes a screen or source claim, check the separate `follow_up` entry before marking it settled.
+The first run gave 89 PASS, 5 FAIL, 6 PILOT, and 15 UNDETERMINED. PASS covers the stated file criterion. Check `follow_up` for any screen or source evidence still needed.
 
-With the updated O20 and O21 rules, the original export gives 91 `PASS`, 3 `FAIL`, 6 `PILOT`, and 15 `UNDETERMINED`. The three remaining failures are the original practice metadata. The archived first-run output still shows all five initial findings.
+After clarifying O20 and O21, the same export has three failures, all practice metadata. The archived first results still show the original five findings.
 
 ## Property mapping
 
-The first-run JSON has one entry for each D1–D16, Q1–Q23, O1–O71 and I1–I5. Each entry gives the input path, expected criterion, observed evidence, verdict, and any source or pilot follow-up. For O properties, the criterion starts with the column name and specifies which rows carry a value. The source is grouped under `check_design`, `check_presentation`, `output_fields`, and `check_instrumentation` in `check_a7.py`.
+The JSON has one entry per D/Q/O/I property, with the file, criterion, evidence, verdict, and follow-up. Each O criterion names its column and required rows. The checks are grouped by family in `check_a7.py`.
 
-The checker reads the 60 startup intervals from `refresh_samples_ms` on the preload row. Each main expectation row supplies the end and `frame_intervals_ms` for its preceding fixation. The checker joins the rows by trial number, checks interval coverage, and lists trials with late intervals or a duration outside the one-refresh-period tolerance. These are software timing checks.
+For timing, the checker reads 60 startup samples and joins each fixation to its expectation row. It checks the frame intervals and flags durations outside one sampled refresh period of 1250 ms.
 
 The initial results on this page are archived in `df454aa`. The current checker includes the I3 correction prompted by the [deliberate fault corpus](../faults/README.md).
 
@@ -27,11 +27,15 @@ The initial results on this page are archived in `df454aa`. The current checker 
 
 Run #3 gave 105 `PASS`, 1 `FAIL`, 6 `PILOT`, and 3 `UNDETERMINED`. Q9 failed because 11 of 80 fixation durations fell outside 1250 ms ± one refresh interval. The median was 1266.285 ms and the range was 1249.300–1283.392 ms. No callback interval exceeded the late-frame threshold. I1, I2, I3, and I5 passed. [Run #3 results](timing_smoke.json)
 
+The first tester’s original check is summarized alongside the approved, privacy-edited CSV. The second tester’s `quiet_02` export fails Q9, O65, and I2. [First tester](human_verification.md) · [Quiet-repeat results](quiet_repeat_checks.json) · [Matrix](verification_matrix.md) · [Timing audit](timing_audit.md)
+
+Both testers hadn’t read the spec. Their comments are recorded alongside the checks still needed. [Pilot notes](pilot_notes.md)
+
 ## Human and source checks
 
-Use the `follow_up` text in the JSON as the checklist. Record the run identifier, condition, observed behavior and any failure alongside the relevant property ID. A scripted run cannot show how a naive tester understood the instructions.
+Use `follow_up` in the JSON as the checklist. Record the run, condition, property ID, action, and result.
 
-- **Opening and consent-free DEMO flow.** Compare Q1–Q3 with the actual opening screens. Try another key, early and late Space, and a held Space. Record any skipped screen or accepted ineligible key. Test the debrief under Q21 and review the live credit setup privately.
-- **Instructions, reminders and questionnaires.** Compare both condition variants and the shared screens for Q4–Q7 and Q17–Q20. Try leaving required answers blank, submitting a wrong comprehension answer, and entering optional demographics text. Record unexpected gating, feedback or text differences.
-- **Trial controls and images.** For Q9–Q16, Q22 and Q23, watch help and no-help trials, including both types of emotion probe. Try clicking the slider at its starting value, attempting to submit an attention check below 100, submitting a typing entry twice too quickly, and pressing Space on a memory question. Record the exact screen and the action that produced unexpected behavior.
-- **Source review.** Trace assignment and schedule generation for D3–D4 and D7–D8, ID use for D16, and the clock and recording hooks for I1–I5. Keep the wording comparison under Q4 open until the reference version is settled.
+- **Q1–Q3, Q21.** Test fullscreen, another key, early and held Space, and the debrief. Review live credit privately.
+- **Q4–Q7, Q17–Q20.** Compare the text in both conditions. Try blank answers, wrong comprehension answers, and optional demographic text.
+- **Q9–Q16, Q22–Q23.** Watch both outcome types and their emotion probes. Test a slider click at its start value, attention below 100, fast repeated typing, and Space on a memory question.
+- **D3–D4, D7–D8, D16, I1–I5.** Trace assignment, schedules, ID use, and timing clocks in the source. Q4 also needs its approved wording reference.

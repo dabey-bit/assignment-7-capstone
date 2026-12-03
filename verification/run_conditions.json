@@ -1,0 +1,73 @@
+{
+  "Pilot": {
+    "rows": 407,
+    "fixations": 80,
+    "verdicts": {
+      "FAIL": [
+        "Q9",
+        "I2"
+      ],
+      "PILOT": [
+        "Q3",
+        "Q5",
+        "Q7",
+        "Q12",
+        "Q15",
+        "Q21"
+      ],
+      "UNDETERMINED": [
+        "D8",
+        "Q4",
+        "I4"
+      ]
+    },
+    "totals": {
+      "PASS": 104,
+      "UNDETERMINED": 3,
+      "PILOT": 6,
+      "FAIL": 2
+    },
+    "fixations_measured": 80,
+    "offsets_outside_tolerance": 17,
+    "median_ms": 1250.343,
+    "iqr_ms": 16.874,
+    "min_ms": 1248.902,
+    "max_ms": 1267.634,
+    "late_intervals": 0,
+    "responses_checked": 225,
+    "clock_mismatches": 2,
+    "dashboard_run": 4,
+    "evidence": "Cognition.run already showed a finished run labeled pilot_03. The export confirms completion. Tester identity and firsthand observations remain unverified."
+  },
+  "Quiet": {
+    "dashboard_run": 8,
+    "sha256": "703f1704ee5da545ee5680aff0db184d2a9cd98fece75a2b4e2eaa888b363d27",
+    "evidence": "The earlier quiet_01 export stopped at trial 34. Run #8 finished without deliberate video playback in the task browser. Other application windows were open at launch. The strict quiet condition was not met.",
+    "chart_note": "Other apps were open during the quiet-labeled run, so this is a descriptive comparison."
+  },
+  "Muted video": {
+    "dashboard_run": 9,
+    "sha256": "7b51f642a92fb93889c5ed8060ec6ebfd85031dac20785d7164b052e1282ab14",
+    "evidence": "Run #9 finished with a looping video in a separate browser tab. The video was muted and unpaused at the sampled start, middle, and end. The cumulative video frame counter advanced from 188 to 6004 to 9127. Playback reported zero pause or stall events and brief waiting events as it looped.",
+    "video_source": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+  },
+  "Human quiet repeat": {
+    "source": "Setup reported by Dulhan after the second tester's run",
+    "spec_read": false,
+    "other_apps_closed": true,
+    "browser": "Microsoft Edge",
+    "os": "Windows",
+    "browser_version": "158.0.0.0",
+    "os_version": "Windows 10.0 (browser metadata)",
+    "export": "data/quiet_02.csv",
+    "evidence": "Run #11, labeled quiet_02, finished in Edge 158.0.0.0 on Windows with other apps closed. The second tester had not read the spec. The original export is verified and approved for the repo. The browser measured an estimated 119.05 Hz. The installed Windows edition is unknown.",
+    "dashboard_run": 11,
+    "sha256": "07c31b5d53152dd1b84705c4d07ef9e768aac1e8056dd40202c66118a97aa535",
+    "approved_test_answers": true,
+    "approval_source": "Dulhan confirmed the demographic and free-text answers were generic and approved for the repository.",
+    "refresh_estimate_hz": 119.04761904761904
+  },
+  "Environment": {
+    "evidence": "Both runs used Chromium 152.0.7977.169 in T3 on Windows 11 Home. The host reported a 60 Hz display setting, and both exports recorded a 1439 by 852 CSS-pixel window. The timing estimates use each run's measured refresh period. The lab machine setup was unavailable for comparison."
+  }
+}

@@ -1,0 +1,937 @@
+{
+  "run_kind": "research",
+  "summary": {
+    "PASS": 89,
+    "FAIL": 5,
+    "PILOT": 6,
+    "UNDETERMINED": 15
+  },
+  "design_cells_by_file": {
+    "feel/high": 0,
+    "feel/low": 0,
+    "notfeel/high": 1,
+    "notfeel/low": 0
+  },
+  "checks": [
+    {
+      "property_id": "D1",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "One valid emotion condition across all rows.",
+      "evidence": "375/375 rows met the criterion.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "D2",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "One valid help condition across the file and the corresponding help rate on each main trial row.",
+      "evidence": "296/296 rows met the criterion.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "D3",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "One assignment source for a research run, from random.",
+      "evidence": "1 distinct assignment source values, 1 allowed.",
+      "follow_up": "Review the assignment code for independent .5/.5 draws and absence of ID-dependent assignment."
+    },
+    {
+      "property_id": "D4",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "One valid partner initials and image pair on main trial rows.",
+      "evidence": "1 distinct pairs across 296 rows.",
+      "follow_up": "Review the independent identity draw in the source."
+    },
+    {
+      "property_id": "D5",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "One main expectation row per trial 1–80, with the section given by ceil(trial / 10).",
+      "evidence": "80 rows, 80 distinct indices, 0 incorrect sections.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "D6",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Ten binary outcomes per section and 7 help outcomes.",
+      "evidence": "Help counts by section: [7, 7, 7, 7, 7, 7, 7, 7]; 80 outcome rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "D7",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "The exported schedule has the specified per-section counts (D6).",
+      "evidence": "Help counts by section: [7, 7, 7, 7, 7, 7, 7, 7]; 80 outcome rows.",
+      "follow_up": "Inspect when the schedule is made and whether the shuffle takes any participant input or constrains run length."
+    },
+    {
+      "property_id": "D8",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "UNDETERMINED",
+      "criterion": "Outcomes are read only from the schedule generated before the task.",
+      "evidence": "Exported outcome rows cannot identify the source of the decision.",
+      "follow_up": "Trace the schedule through build_round and outcome_screen."
+    },
+    {
+      "property_id": "D9",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Memory checks 1–16 follow trials (3, 7, 15, 18, 23, 26, 35, 38, 43, 48, 53, 57, 63, 66, 75, 78) directly and have matching section coordinates.",
+      "evidence": "Observed after-trial values: (3, 7, 15, 18, 23, 26, 35, 38, 43, 48, 53, 57, 63, 66, 75, 78).",
+      "follow_up": ""
+    },
+    {
+      "property_id": "D10",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Target the preceding trial and derive the correct yes/no answer from its outcome.",
+      "evidence": "17/17 rows met the criterion.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "D11",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Attention checks 1–4 immediately follow trials (12, 30, 60, 72) and have matching section coordinates.",
+      "evidence": "Observed after-trial values: (12, 30, 60, 72).",
+      "follow_up": ""
+    },
+    {
+      "property_id": "D12",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Allowed positions, distinct check types per trial, and specified three-trial separation.",
+      "evidence": "Checked 16 memory and 4 attention positions.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "D13",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Exactly 16 probes, on every fifth main trial, with matching flags on all trial rows.",
+      "evidence": "16 flagged trial indices; 296 main trial rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "D14",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "FAIL",
+      "criterion": "Z.I. in slot and section 0, practice outcomes 1/0/1/0, typing on 2 and 4, probes on 3 and 4, no fixation.",
+      "evidence": "15/15 practice rows violate partner identity; 14 trial rows (expected 14).",
+      "follow_up": ""
+    },
+    {
+      "property_id": "D15",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Empty history on main trial 1. Later rows agree with the previous main expectation.",
+      "evidence": "160/160 rows met the criterion.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "D16",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "FAIL",
+      "criterion": "One ID value or an empty ID on every row.",
+      "evidence": "Checked constancy across 375 rows; values withheld.",
+      "follow_up": "Compare with the launch URL privately and review the code paths that consume the ID."
+    },
+    {
+      "property_id": "Q1",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "The only full-screen row follows preload and records success=true.",
+      "evidence": "1 full-screen rows, 1 successful; first events ['preload', 'fullscreen'].",
+      "follow_up": "Test the button and Space separately. Confirm the prompt wording and that the browser actually enters full screen."
+    },
+    {
+      "property_id": "Q2",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Opening screens, four practice trials and two numbered comprehension pages in the specified sequence.",
+      "evidence": "All 38 event positions matched.",
+      "follow_up": "Watch the opening through trial 1. Confirm page titles and order where the export uses the shared instruction label."
+    },
+    {
+      "property_id": "Q3",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PILOT",
+      "criterion": "Instruction pages accept Space only after the 400 ms gate.",
+      "evidence": "This behavior requires observation or source evidence.",
+      "follow_up": "Try a different key, an early tap, a later tap and held Space between two pages."
+    },
+    {
+      "property_id": "Q4",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "UNDETERMINED",
+      "criterion": "Long instructions match the Word document named and hashed in Q4.",
+      "evidence": "No approved reference file matching the specified SHA-256 is available for comparison.",
+      "follow_up": "Locate the version referenced in Q4, or document an approved spec change before using a different reference."
+    },
+    {
+      "property_id": "Q5",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PILOT",
+      "criterion": "The strategy page shows the common sentence and the assigned condition paragraph.",
+      "evidence": "This behavior requires observation or source evidence.",
+      "follow_up": "Read both condition versions and compare with Q5."
+    },
+    {
+      "property_id": "Q6",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Exactly seven section breaks numbered 1–7 in order.",
+      "evidence": "Observed section numbers: [1, 2, 3, 4, 5, 6, 7].",
+      "follow_up": "Compare the reminder at strategy practice, final instructions and all seven breaks in both conditions."
+    },
+    {
+      "property_id": "Q7",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PILOT",
+      "criterion": "Comprehension has the specified questions and order and continues without feedback.",
+      "evidence": "This behavior requires observation or source evidence.",
+      "follow_up": "Leave a question unanswered, then submit wrong answers and confirm the task continues without feedback."
+    },
+    {
+      "property_id": "Q8",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Main trial events and intervening checks and breaks in the specified order. See D14/Q2 for practice.",
+      "evidence": "All 323 event positions matched.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "Q9",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "UNDETERMINED",
+      "criterion": "Software inter-trial duration is 1250 ms ± one observed refresh interval.",
+      "evidence": "No data for onset_ms, offset_ms, refresh_hz_est.",
+      "follow_up": "Record the missing values on the specified rows and export the instrumented run."
+    },
+    {
+      "property_id": "Q10",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Expectation sliders start at 50 and submit integers from 0 to 100.",
+      "evidence": "84/84 rows met the criterion.",
+      "follow_up": "Check the partner name, photo, question, labels, endpoints and one-point steps on screen."
+    },
+    {
+      "property_id": "Q11",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Emotion sliders start at zero. Pre rows omit received_help and post rows agree with their outcome.",
+      "evidence": "36/36 rows met the criterion.",
+      "follow_up": "Watch a help probe and a no-help probe. Compare wording, labels, icon and the blank area before the outcome."
+    },
+    {
+      "property_id": "Q12",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PILOT",
+      "criterion": "Click the slider before Space can submit, including a click at its starting value.",
+      "evidence": "This behavior requires observation or source evidence.",
+      "follow_up": "Press Space before and after clicking at the starting value. Check that the Continue button stays hidden."
+    },
+    {
+      "property_id": "Q13",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Every outcome row logs Space and at least 300 ms of response time.",
+      "evidence": "84/84 rows met the criterion.",
+      "follow_up": "Check both icons and messages. Press before 300 ms, then around 500 ms on another trial, and wait beyond 1000 ms on a third. Try holding Space from the preceding screen."
+    },
+    {
+      "property_id": "Q14",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "One typing row with 20 entries per no-help outcome and zero typing rows on help outcomes.",
+      "evidence": "26 typing rows for 26 no-help trial keys. 26 recorded 20 entries.",
+      "follow_up": "Try another character, pasted text, a repeated Space, and a fast second entry. Check the cleared field and progress counter."
+    },
+    {
+      "property_id": "Q15",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PILOT",
+      "criterion": "The specified memory question accepts only the first button click and gives no feedback.",
+      "evidence": "This behavior requires observation or source evidence.",
+      "follow_up": "Press Space and then click an answer. Check the wording and watch for any timeout or feedback."
+    },
+    {
+      "property_id": "Q16",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Every submitted attention response is 100.",
+      "evidence": "4/4 rows met the criterion.",
+      "follow_up": "Click below 100 and press Space, then set 100. Verify only the latter advances and the earlier attempt is counted."
+    },
+    {
+      "property_id": "Q17",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Exactly seven section breaks numbered 1–7 in order.",
+      "evidence": "Observed section numbers: [1, 2, 3, 4, 5, 6, 7].",
+      "follow_up": "Read the break text at a section boundary. Verify the section number, reminder and Space-only continuation."
+    },
+    {
+      "property_id": "Q18",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "End intro, eight specified slider items in order, then the final questions and debrief.",
+      "evidence": "8 item rows, 8 in the expected positions.",
+      "follow_up": "Compare the wording and anchors of all eight items, including the condition-specific mental-effort question."
+    },
+    {
+      "property_id": "Q19",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "One open-ended row with a non-blank answer.",
+      "evidence": "1 rows; 1 non-blank.",
+      "follow_up": "Submit blank and whitespace, then text. Check that the warning appears and only text advances."
+    },
+    {
+      "property_id": "Q20",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "Required age, gender and race responses with allowed options and conditional text.",
+      "evidence": "Age, gender and race rows: 1, 1, 1. Response values withheld.",
+      "follow_up": "Try Continue with unanswered items. Select both free-text options in a test and verify that typed text is exported."
+    },
+    {
+      "property_id": "Q21",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PILOT",
+      "criterion": "The final debrief displays the approved details and the research build credits the SONA ID.",
+      "evidence": "The DEMO excludes the live credit redirect. The export can establish screen order, covered by Q18.",
+      "follow_up": "Observe the DEMO debrief and verify the live redirect privately against the approved study configuration."
+    },
+    {
+      "property_id": "Q22",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "All five rating and memory event types exist and carry responses.",
+      "evidence": "149/149 rows met the criterion.",
+      "follow_up": "Inspect timeout configuration and wait at each response-screen type to confirm that no response times out."
+    },
+    {
+      "property_id": "Q23",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "A single successful preload row precedes all other screens.",
+      "evidence": "1 preload rows, 1 successful.",
+      "follow_up": "Check the six filenames in the preload list and watch for placeholders or images loading late."
+    },
+    {
+      "property_id": "O1",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "FAIL",
+      "criterion": "sona_id: All rows, constant text or all empty. Empty on all unlisted rows.",
+      "evidence": "Required column sona_id is missing.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O2",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "condition: All rows, one of feel/notfeel, constant. Empty on all unlisted rows.",
+      "evidence": "375 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O3",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "help_condition: All rows, one of high/low, constant. Empty on all unlisted rows.",
+      "evidence": "375 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O4",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "assignment_source: All rows, one of random for a research run. Empty on all unlisted rows.",
+      "evidence": "375 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O5",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "partner_image: All rows, Benefactor B.png or Benefactor C.png. Empty on all unlisted rows.",
+      "evidence": "375 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O6",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "FAIL",
+      "criterion": "partner_name: All rows, Z.I. in practice and D.J. or M.J. otherwise. Empty on all unlisted rows.",
+      "evidence": "375 applicable rows. Invalid value or relationship on 15 rows (8, 9, 11, 12, 13, 25, 26, 27, ...).",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O7",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "FAIL",
+      "criterion": "partner_help_rate: All rows, 0.50 in practice or the assigned 0.30/0.70 in the main task. Empty on all unlisted rows.",
+      "evidence": "375 applicable rows. Invalid value or relationship on 15 rows (8, 9, 11, 12, 13, 25, 26, 27, ...).",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O8",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "partner_help_level: Trial rows, practice/high/low matching the partner. Empty on all unlisted rows.",
+      "evidence": "310 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O9",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "partner_slot: Trial, memory and attention rows, 0 in practice and 1 otherwise. Empty on all unlisted rows.",
+      "evidence": "331 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O10",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "event: All rows, a spec-defined screen event. Empty on all unlisted rows.",
+      "evidence": "375 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O11",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "trial_type: All rows, the expected jsPsych plugin name for the event. Empty on all unlisted rows.",
+      "evidence": "375 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O12",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "trial_index: All rows, equal to the zero-based row index. Empty on all unlisted rows.",
+      "evidence": "375 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O13",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "time_elapsed: All rows, nonnegative integer milliseconds, non-decreasing. Empty on all unlisted rows.",
+      "evidence": "375 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O14",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "trial_number: Trial, main memory and attention rows, 1–4 in practice or 1–80 in the main task. Empty on all unlisted rows.",
+      "evidence": "330 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O15",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "trial_in_partner: Same rows as trial_number, same value. Empty on all unlisted rows.",
+      "evidence": "330 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O16",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "trial_in_section: Main memory and attention rows, positions 1–10 matching trial_number. Empty on all unlisted rows.",
+      "evidence": "20 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O17",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "section_number: Trial, memory, attention and break rows, 0 in practice and 1–8 otherwise, matching trial number when present. Empty on all unlisted rows.",
+      "evidence": "338 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O18",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "is_probe: Trial rows, true only for practice trials 3 and 4 and every fifth main trial. Empty on all unlisted rows.",
+      "evidence": "310 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O19",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "is_practice: Trial and memory rows, boolean matching section 0 versus sections 1–8. Empty on all unlisted rows.",
+      "evidence": "327 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O20",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "response: Bounded integers on sliders, one literal space on outcome, slider example, partner intro and breaks, or the defined JSON answer object on survey rows. Empty on all unlisted rows.",
+      "evidence": "229 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O21",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "rt: Sliders, outcomes, surveys, slider example, partner intro, breaks and successful fullscreen. Nonnegative ms, at least 300 ms for outcomes. Empty on all unlisted rows.",
+      "evidence": "230 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O22",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "first_move_rt: Slider rows, ms between zero and rt. Empty on all unlisted rows.",
+      "evidence": "132 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O23",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "outcome: Outcome and post-emotion rows, 0/1 and post row agrees with outcome row. Empty on all unlisted rows.",
+      "evidence": "102 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O24",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "expectation: Outcome and post-emotion rows, copied from the trial's expectation response. Empty on all unlisted rows.",
+      "evidence": "102 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O25",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "expectation_rt: Outcome rows, copied from the trial's expectation rt in ms. Empty on all unlisted rows.",
+      "evidence": "84 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O26",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "expectation_first_move_rt: Outcome rows, copied from the trial's expectation first_move_rt in ms. Empty on all unlisted rows.",
+      "evidence": "84 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O27",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "rpe: Outcome and post-emotion rows, outcome × 100 minus expectation. Empty on all unlisted rows.",
+      "evidence": "102 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O28",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "prev_expectation: Expectation and outcome except the first trial for each partner. Equal to the previous expectation. Empty on all unlisted rows.",
+      "evidence": "164 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O29",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "prev_outcome: Expectation and outcome except the first trial for each partner. Equal to the previous outcome. Empty on all unlisted rows.",
+      "evidence": "164 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O30",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "prev_rpe: Expectation and outcome except the first trial for each partner. Equal to the previous RPE. Empty on all unlisted rows.",
+      "evidence": "164 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O31",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "update_from_prev: Expectation and outcome except the first trial for each partner. Current minus previous expectation. Empty on all unlisted rows.",
+      "evidence": "164 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O32",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "rating_timing: Emotion rows, pre or post. Empty on all unlisted rows.",
+      "evidence": "36 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O33",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "received_help: Post-emotion rows, boolean matching the trial's outcome. Empty on all unlisted rows.",
+      "evidence": "18 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O34",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "pre_emotion: Post-emotion and probe outcome rows, copied from the pre-emotion response. Empty on all unlisted rows.",
+      "evidence": "36 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O35",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "post_emotion: Post-emotion rows, equal to their response. Empty on all unlisted rows.",
+      "evidence": "18 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O36",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "emotion_change: Post-emotion rows, post minus pre response. Empty on all unlisted rows.",
+      "evidence": "18 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O37",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "typing_completed: Typing rows, true. Empty on all unlisted rows.",
+      "evidence": "26 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O38",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "typing_count: Typing rows, integer 20. Empty on all unlisted rows.",
+      "evidence": "26 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O39",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "memory_check_number: Memory rows, 0 for practice or the main position's index from 1 to 16. Empty on all unlisted rows.",
+      "evidence": "17 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O40",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "after_trial_in_partner: Memory rows, 4 for practice or the corresponding main trial in D9. Empty on all unlisted rows.",
+      "evidence": "17 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O41",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "target_trial_in_partner: Memory rows, one less than after_trial_in_partner. Empty on all unlisted rows.",
+      "evidence": "17 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O42",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "memory_response: Memory rows, yes or no. Empty on all unlisted rows.",
+      "evidence": "17 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O43",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "memory_rt: Memory rows, nonnegative milliseconds. Empty on all unlisted rows.",
+      "evidence": "17 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O44",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "memory_correct_answer: Memory rows, yes/no recomputed from the target outcome. Empty on all unlisted rows.",
+      "evidence": "17 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O45",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "memory_correct: Memory rows, boolean indicating agreement with the target outcome. Empty on all unlisted rows.",
+      "evidence": "17 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O46",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "matches_one_back: Memory rows, boolean indicating agreement with the just-completed outcome. Empty on all unlisted rows.",
+      "evidence": "17 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O47",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "check_number: Attention rows, 1–4 matching the fixed check positions. Empty on all unlisted rows.",
+      "evidence": "4 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O48",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "after_trial: Attention rows, 12, 30, 60 or 72 and matching trial_number. Empty on all unlisted rows.",
+      "evidence": "4 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O49",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "attention_passed: Attention rows, true with response of 100. Empty on all unlisted rows.",
+      "evidence": "4 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O50",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "attention_failed_attempts: Attention rows, a nonnegative integer. Empty on all unlisted rows.",
+      "evidence": "4 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O51",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "page: Comprehension rows, page 1 or 2. Empty on all unlisted rows.",
+      "evidence": "2 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O52",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "comprehension_score_p1: Page 1 only, 0–2 and recomputed from the two typing questions. Empty on all unlisted rows.",
+      "evidence": "1 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O53",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "comprehension_score_p2: Page 2 only, 1 when the chosen strategy matches assignment and 0 otherwise. Empty on all unlisted rows.",
+      "evidence": "1 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O54",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "strategy_comp_correct_answer: Page 2 only, assigned reminder core text. Empty on all unlisted rows.",
+      "evidence": "1 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O55",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "chose_ignore_option: Page 2 only, true exactly when the ignore option was selected. Empty on all unlisted rows.",
+      "evidence": "1 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O56",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "comprehension_score: Page 2 only, sum of the two page scores from 0 to 3. Empty on all unlisted rows.",
+      "evidence": "1 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O57",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "item: End-measure rows, one of the eight item names. Empty on all unlisted rows.",
+      "evidence": "8 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O58",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "emotion_basis: Open-ended row, nonempty text. Empty on all unlisted rows.",
+      "evidence": "1 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O59",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "age: Age row, nonempty text. Empty on all unlisted rows.",
+      "evidence": "1 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O60",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "gender_self_describe: Gender row only, may be empty and must be empty for other choices. Empty on all unlisted rows.",
+      "evidence": "1 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O61",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "race_other_text: Race or ethnicity row only, may be empty and must be empty for other choices. Empty on all unlisted rows.",
+      "evidence": "1 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O62",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "success: Preload and fullscreen rows, true or false. Empty on all unlisted rows.",
+      "evidence": "2 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O63",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "slider_start: Slider rows, 50 for expectation/end measures and 0 for emotion/attention. Empty on all unlisted rows.",
+      "evidence": "132 applicable rows.",
+      "follow_up": ""
+    },
+    {
+      "property_id": "O64",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "UNDETERMINED",
+      "criterion": "onset_ms: Timed screen rows, finite nonnegative timestamp in ms. Empty on all unlisted rows.",
+      "evidence": "No values for onset_ms in this export.",
+      "follow_up": "Add onset_ms to the applicable rows and export an instrumented run."
+    },
+    {
+      "property_id": "O65",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "UNDETERMINED",
+      "criterion": "response_ms: Timed single-response rows, finite nonnegative timestamp in ms. Empty on all unlisted rows.",
+      "evidence": "No values for response_ms in this export.",
+      "follow_up": "Add response_ms to the applicable rows and export an instrumented run."
+    },
+    {
+      "property_id": "O66",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "UNDETERMINED",
+      "criterion": "offset_ms: Main expectation rows, finite nonnegative timestamp in ms for the preceding fixation offset. Empty on all unlisted rows.",
+      "evidence": "No values for offset_ms in this export.",
+      "follow_up": "Add offset_ms to the applicable rows and export an instrumented run."
+    },
+    {
+      "property_id": "O67",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "UNDETERMINED",
+      "criterion": "refresh_hz_est: All rows, positive finite estimated refresh rate in Hz. Empty on all unlisted rows.",
+      "evidence": "No values for refresh_hz_est in this export.",
+      "follow_up": "Add refresh_hz_est to the applicable rows and export an instrumented run."
+    },
+    {
+      "property_id": "O68",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "UNDETERMINED",
+      "criterion": "late_frames: Main expectation rows, nonnegative integer count for the preceding fixation. Empty on all unlisted rows.",
+      "evidence": "No values for late_frames in this export.",
+      "follow_up": "Add late_frames to the applicable rows and export an instrumented run."
+    },
+    {
+      "property_id": "O69",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "PASS",
+      "criterion": "user_agent: All rows, constant nonempty user-agent text. Empty on all unlisted rows.",
+      "evidence": "375 applicable rows.",
+      "follow_up": "Verify its origin and capture point in the deployed build or platform configuration."
+    },
+    {
+      "property_id": "O70",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "UNDETERMINED",
+      "criterion": "window_width: From the first fixation row onward, positive integer width in CSS pixels. Empty on all unlisted rows.",
+      "evidence": "No values for window_width in this export.",
+      "follow_up": "Add window_width to the applicable rows and export an instrumented run."
+    },
+    {
+      "property_id": "O71",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "UNDETERMINED",
+      "criterion": "window_height: From the first fixation row onward, positive integer height in CSS pixels. Empty on all unlisted rows.",
+      "evidence": "No values for window_height in this export.",
+      "follow_up": "Add window_height to the applicable rows and export an instrumented run."
+    },
+    {
+      "property_id": "I1",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "UNDETERMINED",
+      "criterion": "Monotonic onset estimates for timed screens. The matching expectation row has the fixation offset and its own onset, which are equal.",
+      "evidence": "No data for onset_ms, offset_ms.",
+      "follow_up": "Record the missing values on the specified rows and export the instrumented run."
+    },
+    {
+      "property_id": "I2",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "UNDETERMINED",
+      "criterion": "Response follows onset and the interval agrees with rt or memory_rt within one refresh interval.",
+      "evidence": "No data for response_ms, onset_ms, refresh_hz_est.",
+      "follow_up": "Record the missing values on the specified rows and export the instrumented run."
+    },
+    {
+      "property_id": "I3",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "UNDETERMINED",
+      "criterion": "One positive refresh estimate recomputed from 60 startup intervals. Per-fixation intervals cover the measured duration within one frame and reproduce the late-frame count using the 1.5-frame threshold.",
+      "evidence": "No data for onset_ms, offset_ms, refresh_hz_est, late_frames, frame_intervals_ms, refresh_samples_ms.",
+      "follow_up": "Record the missing values on the specified rows and export the instrumented run."
+    },
+    {
+      "property_id": "I4",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "UNDETERMINED",
+      "criterion": "Response time origins match the declared screen-specific origins.",
+      "evidence": "Values in the file alone cannot identify when the browser handlers started or stopped the clock.",
+      "follow_up": "Review the deployed jsPsych version, slider and outcome plugins, and the custom first-move and memory handlers."
+    },
+    {
+      "property_id": "I5",
+      "input_file": "data/tester_01_reviewed.csv",
+      "verdict": "UNDETERMINED",
+      "criterion": "User agent on all rows and one positive window size in CSS pixels from the first fixation onward.",
+      "evidence": "No data for window_width, window_height.",
+      "follow_up": "Record the missing values on the specified rows and export the instrumented run."
+    }
+  ]
+}
