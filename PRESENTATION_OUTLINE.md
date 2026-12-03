@@ -20,6 +20,6 @@ I kept the existing reload and held-Space behavior because I have already collec
 
 One tester said the instructions made sense and the layout was simple, but the task felt long; they also found the low-help typing effortful during an incomplete trial. A second tester liked the layout but was unsure of the task’s purpose and sometimes struggled to remember two trials back. [Pilot notes](verification/pilot_notes.md)
 
-Q4 remains UNDETERMINED because I haven’t verified the approved wording reference. I’ll also explain the missing response timestamp, five timing mismatches, and the physical measurements that remain open. [Verification matrix](verification/verification_matrix.md)
+Q4 passes the source comparison against the code I verified. I still cannot verify the previously cited Word version or prove the wording shown from a CSV alone. I’ll also explain the missing response timestamp, five timing mismatches, and the physical measurements that remain open. [Verification matrix](verification/verification_matrix.md)
 
 Allow time for questions.

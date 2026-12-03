@@ -446,9 +446,9 @@ def check_presentation(s):
         ("Q15", "The specified memory question accepts only the first button click and gives no feedback.", "Press Space and then click an answer. Check the wording and watch for any timeout or feedback."),
     ]:
         s.add(pid, "PILOT", criterion, "This behavior requires observation or source evidence.", follow_up)
-    s.add("Q4", "UNDETERMINED", "Long instructions match the Word document named and hashed in Q4.",
-          "No approved reference file matching the specified SHA-256 is available for comparison.",
-          "Locate the version referenced in Q4, or document an approved spec change before using a different reference.")
+    s.add("Q4", "UNDETERMINED", "Long instructions match the approved source named in Q4.",
+          "A CSV alone cannot establish which wording was shown.",
+          "Review the deployed source against the approved source; see the wording verification notes.")
     s.add("Q21", "PILOT", "The final debrief displays the approved details and the research build credits the SONA ID.",
           "The DEMO excludes the live credit redirect. The export can establish screen order, covered by Q18.",
           "Observe the DEMO debrief and verify the live redirect privately against the approved study configuration.")

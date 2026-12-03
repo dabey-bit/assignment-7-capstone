@@ -83,7 +83,7 @@ def matrix(runs, pilot):
     columns.append("Follow-up")
     lines = [
         "# Verification matrix", "",
-        "Each run column uses the current checker. PASS covers the file criterion. The original and edited first-tester columns are the same session before and after privacy edits. The last column lists checks still needed. [Human summary](human_verification.md)", "",
+        "Each run column uses the current checker. PASS covers the file criterion. Q4 passed the separate approved-source comparison; each CSV verdict remains UNDETERMINED because a CSV cannot prove what wording was shown. The original and edited first-tester columns are the same session. [Human summary](human_verification.md)", "",
         "The baseline uses the original export and current rules. The first-run verdicts are archived separately. [Original results](first_run.json)", "",
         "| " + " | ".join(columns) + " |",
         "| " + " | ".join("---" for _ in columns) + " |",
@@ -258,7 +258,7 @@ def report(runs, pilot):
         "O20 and O21 were clarified after the first checker run to include the Space and fullscreen fields that jsPsych already exports. The original verdicts and the deliberate faults are preserved. [First run](verification/first_run.json) · [Fault replay](faults/README.md)", "",
         "## Open evidence", "",
         "For D8, the DEMO builds a shuffled schedule before the first trial and reads each main outcome from that schedule. The checker marks the file-only verdict UNDETERMINED because a CSV cannot show how an outcome was chosen. [DEMO source](experiment/experiment.js)", "",
-        "Q4 remains UNDETERMINED until I find the approved wording version. The second tester’s purpose confusion needs review. The quiet repeat’s missing timestamp and clock mismatches remain open. The installed Windows edition is unknown. The held-Space transition, control edge cases, and original research plugin version still need checking. [Peer-review responses](spec.md) · [Review notes](reviews/response_draft.md)",
+        "Q4 passes the source comparison: my supplied, verified code matches the committed source after normalizing line endings and the final newline. This does not verify the previously cited Word document or prove what each CSV participant saw. [Wording check](verification/wording_review.md) The second tester’s purpose confusion needs review. The quiet repeat’s missing timestamp and clock mismatches remain open. The installed Windows edition is unknown. The held-Space transition, control edge cases, and original research plugin version still need checking. [Peer-review responses](spec.md) · [Review notes](reviews/response_draft.md)",
     ]
     return lines
 
