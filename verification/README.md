@@ -35,7 +35,7 @@ Both testers hadn’t read the spec. Their comments are recorded alongside the c
 
 Use `follow_up` in the JSON as the checklist. Record the run, condition, property ID, action, and result.
 
-- **Q1–Q3, Q21.** Test fullscreen, another key, early and held Space, and the debrief. Review live credit privately.
+- **Q1–Q3, Q21.** Test fullscreen, another key, early and held Space, and the debrief. Review live credit privately. I tested held Space by hand during development; this checklist is for a recorded repeat.
 - **Q4–Q7, Q17–Q20.** Compare the text in both conditions. Try blank answers, wrong comprehension answers, and optional demographic text.
 - **Q9–Q16, Q22–Q23.** Watch both outcome types and their emotion probes. Test a slider click at its start value, attention below 100, fast repeated typing, and Space on a memory question.
 - **D3–D4, D7–D8, D16, I1–I5.** Trace assignment, schedules, ID use, and timing clocks in the source. Q4 passed the source comparison; a CSV alone cannot establish the wording shown.

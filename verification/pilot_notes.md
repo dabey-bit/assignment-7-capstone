@@ -14,7 +14,7 @@ These are my summaries of their comments after the run.
 
 I also took the same participant through the low-help condition. They said repeatedly typing into the box felt like a lot of work (D6, Q14). They did not complete that session. The completed export is high help, and the low-help comment comes from their partial walkthrough.
 
-The CSV verifies completion. Early keys, held Space, pasting, and blank answers still need their listed tests.
+The CSV verifies completion. It can’t show early keys, held Space, pasting or blank answers. I tested held Space myself during development; the other inputs still need their listed tests.
 
 ## Second tester
 

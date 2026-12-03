@@ -16,10 +16,10 @@ I’ll show the fixation durations and late callbacks from the quiet and muted-v
 
 ## Review and remaining questions (3–4 minutes)
 
-I kept the existing reload and held-Space behavior because I have already collected data. Reload can redraw the assignment; the held-Space transition still needs a direct test. I’ll explain a peer-review comment and the decision recorded in my spec.
+I kept the existing reload and held-Space behavior because I have already collected data. Reload can redraw the assignment. For held Space, the task already has safeguards and I tested it by hand during development; I didn’t add a separate automated test in Assignment 7. I’ll explain a peer-review comment and the decision recorded in my spec.
 
 One tester said the instructions made sense and the layout was simple, but the task felt long; they also found the low-help typing effortful during an incomplete trial. A second tester liked the layout but was unsure of the task’s purpose and sometimes struggled to remember two trials back. [Pilot notes](verification/pilot_notes.md)
 
-Q4 passes the source comparison against the code I verified. I still cannot verify the previously cited Word version or prove the wording shown from a CSV alone. I’ll also explain the missing response timestamp, five timing mismatches, and the physical measurements that remain open. [Verification matrix](verification/verification_matrix.md)
+Q4 passes the source comparison against the wording I wrote and reviewed when I built the task. A CSV alone still can’t show the wording a participant saw, so the CSV check stays UNDETERMINED. I’ll also explain the missing response timestamp, five timing mismatches, and the physical measurements that remain open. [Verification matrix](verification/verification_matrix.md)
 
 Allow time for questions.

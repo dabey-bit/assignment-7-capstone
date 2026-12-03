@@ -4,7 +4,7 @@ The source, checker, faults, timing logs, and completed test exports are in plac
 
 | Assignment item | Status | What I found and what comes next |
 |---|---|---|
-| Spec and Git history | Incomplete | All five responses are drafted in the revision log. Q4 now uses my confirmed source; the earlier Word reference remains unverified. |
+| Spec and Git history | Incomplete | All five responses are drafted in the revision log. Q4 now uses my approved source; the earlier Word file’s recorded hash couldn’t be reproduced. |
 | Editable build | Complete | The jsPsych source, CSS, and six images are saved. The DEMO served jsPsych 8.2.3. |
 | Checker and fault files | Complete | All 20 tests passed. The 79 faults cover all 106 checks that can pass. |
 | Timing | Incomplete | The quiet repeat has one missing response timestamp and five clock mismatches. The CSV cannot establish their causes. |
