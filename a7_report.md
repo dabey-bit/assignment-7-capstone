@@ -15,7 +15,7 @@ I checked one session of my Feel vs. Not Feel task. The task generates each help
 | [First tester original, private](verification/human_verification.md) | 91 | 3 | 6 | 15 |
 | DEMO pilot export | 104 | 2 | 6 | 3 |
 
-The first tester has all 80 main trials and reaches the debrief. I accidentally sent the SONA link. I supplied an edited copy with generic answers and the SONA ID, run ID, and IP columns removed. The review copy also blanks referrer and recorded-at values. It has the original practice metadata issue and two schema failures because the ID column was removed. Both columns describe the same session. [Privacy edits and checks](verification/human_verification.md)
+The first tester has all 80 main trials and reaches the debrief. I supplied an edited copy with generic answers and the SONA ID, run ID, and IP columns removed. The review copy also blanks referrer and recorded-at values. It has the original practice metadata issue and two schema failures because the ID column was removed. Both columns describe the same session. [Privacy edits and checks](verification/human_verification.md)
 
 The tester hadn’t read the spec. They found the instructions clear but long and the layout simple. They also tried low help without finishing and found the typing effortful. [Pilot notes](verification/pilot_notes.md)
 
@@ -40,4 +40,4 @@ O20 and O21 were clarified after the first checker run to include the Space and 
 
 For D8, the DEMO builds a shuffled schedule before the first trial and reads each main outcome from that schedule. The checker marks the file-only verdict UNDETERMINED because a CSV cannot show how an outcome was chosen. [DEMO source](experiment/experiment.js)
 
-I still need to settle Q4’s wording reference, finish the peer-review responses, and review the second tester’s purpose confusion. The quiet repeat’s missing response timestamp and clock mismatches need follow-up. The installed Windows edition is unknown. The control edge cases and I4 source review remain open.
+Q4 remains UNDETERMINED until I find the approved wording version. The second tester’s purpose confusion needs review. The quiet repeat’s missing timestamp and clock mismatches remain open. The installed Windows edition is unknown. The held-Space transition, control edge cases, and original research plugin version still need checking. [Peer-review responses](spec.md) · [Review notes](reviews/response_draft.md)

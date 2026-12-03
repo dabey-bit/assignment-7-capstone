@@ -4,10 +4,10 @@ The source, checker, faults, timing logs, and completed test exports are in plac
 
 | Assignment item | Status | What I found and what comes next |
 |---|---|---|
-| Spec and Git history | Incomplete | Record the five received peer-review responses and settle Q4’s wording reference. |
+| Spec and Git history | Incomplete | All five responses are drafted in the revision log. Q4’s approved wording reference is still unverified. |
 | Editable build | Complete | The jsPsych source, CSS, and six images are saved. The DEMO served jsPsych 8.2.3. |
 | Checker and fault files | Complete | All 20 tests passed. The 79 faults cover all 106 checks that can pass. |
-| Timing | Incomplete | The logs are present. The human quiet repeat exposed a missing response timestamp and clock mismatches that need follow-up. |
+| Timing | Incomplete | The quiet repeat has one missing response timestamp and five clock mismatches. The CSV cannot establish their causes. |
 | Test runs and pilot | Complete | The human quiet repeat and automated video run are saved. Both testers’ comments are recorded. Specific input edge cases still need observation. |
 | Report and submission | Incomplete | Review the report, matrix, and presentation outline. Then approve the commits, verify a fresh clone, and prepare the final tag and ZIP with `.git`. |
 

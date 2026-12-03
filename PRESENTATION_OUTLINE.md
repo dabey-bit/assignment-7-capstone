@@ -1,23 +1,25 @@
 # Assignment 7 presentation outline
 
-## 1 minute · Question and task
+## My research question and task (2 minutes)
 
-Explain the Feel vs. Not Feel instruction and high vs. low help rates. Walk through one trial from the inter-trial screen to the outcome. Point out where emotion ratings, typing, and the memory or attention checks appear. [Specification](spec.md)
+I developed this task to look at value learning and emotion. Participants receive Feel or Not Feel instructions and either high or low help. I’ll walk through a trial, then show where the emotion ratings, typing, and memory and attention checks appear. [Specification](spec.md)
 
-## 3 minutes · Properties and fixes
+## My specification and checks (3 minutes)
 
-- Show D6 and D9/D11 on the output. The checker verifies the help count and positions of the memory and attention checks.
-- Show D14, O6, and O7 as the check-caught failure. The first export carried the main partner’s metadata on practice rows. Run #3 verified the corrected values. The private human export showed the same earlier metadata issue.
-- Show the truncated-frame fixture as the missed failure. It was synthetic. The first I3 check accepted one interval with a correct late count. The revised check compares the interval total with fixation duration. [First-run notes](verification/README.md) · [Fault replay](faults/README.md)
+I’ll use D6 and D9/D11 to show how I specified the help count and the positions of the memory and attention checks. I used Codex to build a checker and test it with deliberate faults.
 
-## 4 minutes · Timing
+The first export carried the main partner’s metadata on practice rows. D14, O6, and O7 caught that problem, and run #3 checked the corrected values. The first I3 check missed a synthetic truncated-frame fault; the revised check compares the interval total with fixation duration. [First-run notes](verification/README.md) · [Fault replay](faults/README.md)
 
-Show the measured fixation durations and late callback counts for the two timing runs. Explain the 1250 ms timer, one-refresh tolerance, and how the checker joins fixation to expectation. State the verified video playback and the limitation on the quiet setup. Cover the three evidence bins, including the software event clocks, source-configured delays, and physical timing that would need hardware. [Timing audit](verification/timing_audit.md)
+## Timing and what the results mean (3 minutes)
 
-## 2–3 minutes · Review and limits
+I’ll show the fixation durations and late callbacks from the quiet and muted-video runs. The target was 1250 ms, with a one-refresh tolerance. The setups used different browsers and response methods, so I can’t attribute differences to video alone. I’ll distinguish software event clocks, configured delays, and physical timing, which needs hardware. [Timing audit](verification/timing_audit.md)
 
-Use one received peer-review comment and the final recorded decision from the spec. The naive tester found the instructions understandable and the layout simple, but the task felt long. The same tester tried low help without completing it and found the repeated typing effortful. Explain which control tests, wording checks, and hardware measurements remain open. [Pilot notes](verification/pilot_notes.md) · [Verification matrix](verification/verification_matrix.md)
+## Review and remaining questions (3–4 minutes)
 
-The second tester liked the layout but found the task’s purpose unclear and the two-trials-back questions difficult at times. Discuss the goal-clarity concern and what evidence would show whether the memory question was misunderstood.
+I kept the existing reload and held-Space behavior because I have already collected data. Reload can redraw the assignment; the held-Space transition still needs a direct test. I’ll explain a peer-review comment and the decision recorded in my spec.
 
-Allow about 5 minutes for questions.
+One tester said the instructions made sense and the layout was simple, but the task felt long; they also found the low-help typing effortful during an incomplete trial. A second tester liked the layout but was unsure of the task’s purpose and sometimes struggled to remember two trials back. [Pilot notes](verification/pilot_notes.md)
+
+Q4 remains UNDETERMINED because I haven’t verified the approved wording reference. I’ll also explain the missing response timestamp, five timing mismatches, and the physical measurements that remain open. [Verification matrix](verification/verification_matrix.md)
+
+Allow time for questions.

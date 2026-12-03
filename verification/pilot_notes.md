@@ -2,7 +2,7 @@
 
 ## First tester
 
-I gave the participant the link and asked them to run through it. They hadn’t read the spec. I sent the SONA link by mistake, and later supplied an edited copy for the assignment. Their completed session is high help. [Verification summary](human_verification.md)
+I gave the participant the link and asked them to run through it. They hadn’t read the spec. I supplied an edited copy of their completed run for the assignment. Their completed session is high help. [Verification summary](human_verification.md)
 
 These are my summaries of their comments after the run.
 

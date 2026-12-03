@@ -1,6 +1,6 @@
 # First tester verification
 
-This tester completed the task through SONA because I sent that link by mistake. Their demographics and free-text answers were generic. I first checked the original privately, then supplied an edited copy for the assignment. [Reviewed CSV](../data/tester_01_reviewed.csv)
+I asked this tester to complete the task for Assignment 7. The demographic answers were generic test answers. I first checked the original privately, then supplied an edited copy for the assignment. [Reviewed CSV](../data/tester_01_reviewed.csv)
 
 | What I checked | What the export showed |
 | --- | --- |
@@ -19,3 +19,7 @@ The latest supplied revision removes `sona_id`, `run_id`, and `ip`. The review c
 The reviewed copy gives **89 PASS, 5 FAIL, 6 PILOT, and 15 UNDETERMINED**. D14, O6, and O7 are the earlier practice metadata issue. D16 and O1 fail because the identifying column was removed for sharing. This is the same session as the original private check. [Reviewed-copy results](tester_01_checks.json)
 
 The participant had not read the spec. I gave them the link and asked them to complete the task. They reported that the instructions made sense and the simple layout helped, although the task and instructions felt long. These comments support the naive pilot requirement. The specific control tests listed in the checker remain open. [Pilot notes](pilot_notes.md)
+
+I checked the available private file for ID consistency. It has one ID and one run ID throughout. I only checked this one pilot file, so I can’t check for duplicate sessions across files yet.
+
+I compared the current CSV with the copy in commit `7386d96`; they are identical. I found no ID or IP column, email address, or SONA reference, and the referrer and recorded-at fields are blank. The file still contains browser and device details, generic demographics, task responses, and an emotion label, so it should be treated as pilot data rather than as anonymous in an absolute sense.

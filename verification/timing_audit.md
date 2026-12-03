@@ -30,7 +30,7 @@ Both runs used Chromium 152.0.7977.169 in T3 on Windows 11 Home. The host report
 
 The human quiet repeat estimated 119.05 Hz from startup callbacks. I use that measured interval for its timing checks.
 
-That run has one missing response timestamp and five further onset-to-response differences outside the sampled interval. The export preserves those failures. The human quiet run used Edge, while the automated video run used T3’s Chromium browser, so a comparison also includes browser and response-method differences.
+That run has one missing response timestamp and five further onset-to-response differences outside the sampled interval. The five differences range from about 8.4 to 11.3 ms, against an 8.4 ms refresh interval. The saved reaction times are present. The CSV doesn’t show why the separate timestamp was missed or whether any delay occurred before the event handler. The slider and keyboard plugins start their timers during setup, while `onset_ms` comes from the first animation-frame callback. That difference in origins can contribute to disagreements, but the file cannot prove the cause of each one. The checker’s FAIL reflects the specified tolerance, and I’ve kept the original values. The human quiet run used Edge, while the automated video run used T3’s Chromium browser, so a comparison also includes browser and response-method differences.
 
 The observed median difference (muted video minus quiet) was -0.074 ms. Other apps were open during the quiet-labeled run, so this is a descriptive comparison. [Timing comparison](timing_comparison.html)
 

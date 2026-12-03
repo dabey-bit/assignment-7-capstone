@@ -21,4 +21,4 @@ The first tester’s reviewed copy is in `data/tester_01_reviewed.csv`. It was a
 
 ## Report
 
-The report includes both testers’ comments and checks, the reviewed first-tester CSV, and the original DEMO exports. [Pilot notes](verification/pilot_notes.md) · [Assignment report](a7_report.md) · [Build log](build_log.md)
+The report includes both testers’ comments and checks, the reviewed first-tester CSV, and the original DEMO exports. [Pilot notes](verification/pilot_notes.md) · [Assignment report](a7_report.md) · [Build log](build_log.md) · [Submission audit](SUBMISSION_AUDIT.md)

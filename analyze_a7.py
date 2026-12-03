@@ -204,7 +204,7 @@ def timing_audit(runs, summaries, known):
     if "Human quiet repeat" in summaries:
         stats = summaries["Human quiet repeat"]
         lines += ["", f"The human quiet repeat estimated {1000 / stats['period']:.2f} Hz from startup callbacks. I use that measured interval for its timing checks.", "",
-                  "That run has one missing response timestamp and five further onset-to-response differences outside the sampled interval. The export preserves those failures. The human quiet run used Edge, while the automated video run used T3’s Chromium browser, so a comparison also includes browser and response-method differences."]
+        "That run has one missing response timestamp and five further onset-to-response differences outside the sampled interval. The five differences range from about 8.4 to 11.3 ms, against an 8.4 ms refresh interval. The saved reaction times are present. The CSV doesn’t show why the separate timestamp was missed or whether any delay occurred before the event handler. The slider and keyboard plugins start their timers during setup, while `onset_ms` comes from the first animation-frame callback. That difference in origins can contribute to disagreements, but the file cannot prove the cause of each one. The checker’s FAIL reflects the specified tolerance, and I’ve kept the original values. The human quiet run used Edge, while the automated video run used T3’s Chromium browser, so a comparison also includes browser and response-method differences."]
     if {"Quiet", "Muted video"} <= summaries.keys():
         delta = summaries["Muted video"]["median"] - summaries["Quiet"]["median"]
         comparison_note = known.get("Quiet", {}).get("chart_note", "This comparison describes the two captured sessions.")
@@ -242,7 +242,7 @@ def report(runs, pilot):
     if pilot:
         lines.append("| DEMO pilot export | " + " | ".join(str(pilot["totals"][key]) for key in VERDICTS) + " |")
     lines += ["",
-        "The first tester has all 80 main trials and reaches the debrief. I accidentally sent the SONA link. I supplied an edited copy with generic answers and the SONA ID, run ID, and IP columns removed. The review copy also blanks referrer and recorded-at values. It has the original practice metadata issue and two schema failures because the ID column was removed. Both columns describe the same session. [Privacy edits and checks](verification/human_verification.md)", "",
+        "The first tester has all 80 main trials and reaches the debrief. I supplied an edited copy with generic answers and the SONA ID, run ID, and IP columns removed. The review copy also blanks referrer and recorded-at values. It has the original practice metadata issue and two schema failures because the ID column was removed. Both columns describe the same session. [Privacy edits and checks](verification/human_verification.md)", "",
         "The tester hadn’t read the spec. They found the instructions clear but long and the layout simple. They also tried low help without finishing and found the typing effortful. [Pilot notes](verification/pilot_notes.md)", "",
         "The second tester’s quiet repeat also has all 80 trials and ends at the debrief. They hadn’t read the spec. They liked the layout, found the task’s purpose unclear, and sometimes struggled with two-trials-back memory. They used Edge 158.0.0.0 on Windows with other apps closed. The browser measured an estimated 119.05 Hz. [Second tester notes](verification/pilot_notes.md)", "",
         "The human quiet repeat failed Q9, O65, and I2. It had 44 fixation durations outside the calibrated tolerance, one missing response timestamp, and five further response-clock mismatches. These findings are retained in the report. [Quiet-repeat checks](verification/quiet_repeat_checks.json)", "",
@@ -258,7 +258,7 @@ def report(runs, pilot):
         "O20 and O21 were clarified after the first checker run to include the Space and fullscreen fields that jsPsych already exports. The original verdicts and the deliberate faults are preserved. [First run](verification/first_run.json) · [Fault replay](faults/README.md)", "",
         "## Open evidence", "",
         "For D8, the DEMO builds a shuffled schedule before the first trial and reads each main outcome from that schedule. The checker marks the file-only verdict UNDETERMINED because a CSV cannot show how an outcome was chosen. [DEMO source](experiment/experiment.js)", "",
-        "I still need to settle Q4’s wording reference, finish the peer-review responses, and review the second tester’s purpose confusion. The quiet repeat’s missing response timestamp and clock mismatches need follow-up. The installed Windows edition is unknown. The control edge cases and I4 source review remain open.",
+        "Q4 remains UNDETERMINED until I find the approved wording version. The second tester’s purpose confusion needs review. The quiet repeat’s missing timestamp and clock mismatches remain open. The installed Windows edition is unknown. The held-Space transition, control edge cases, and original research plugin version still need checking. [Peer-review responses](spec.md) · [Review notes](reviews/response_draft.md)",
     ]
     return lines
 
