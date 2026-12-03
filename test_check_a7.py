@@ -44,6 +44,21 @@ class CheckerTest(unittest.TestCase):
         self.assertEqual(verdicts["D3"], "FAIL")
         self.assertEqual(verdicts["O4"], "FAIL")
 
+    def test_excel_boolean_case_preserves_verdicts(self):
+        expected = self.verdicts()
+        for row in self.session.rows:
+            for name, value in row.items():
+                if value in {"true", "false"}:
+                    row[name] = value.upper()
+        self.assertEqual(self.verdicts(), expected)
+
+    def test_invalid_boolean_still_fails(self):
+        self.edit("typing_task", typing_completed="YES")
+        self.edit("attention_check", attention_passed="YES")
+        verdicts = self.verdicts()
+        self.assertEqual(verdicts["O37"], "FAIL")
+        self.assertEqual(verdicts["O49"], "FAIL")
+
     def test_help_schedule_detects_a_valid_but_incorrect_outcome(self):
         outcome = next(row for row in self.session.select("outcome", a7.main) if row["outcome"] == "1")
         outcome["outcome"] = "0"

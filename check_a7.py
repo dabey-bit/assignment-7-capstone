@@ -70,7 +70,7 @@ def integer(value):
 
 
 def flag(value):
-    return {"true": True, "false": False}.get(value)
+    return {"true": True, "false": False}.get(value.lower() if isinstance(value, str) else value)
 
 
 def obj(value):
@@ -564,7 +564,7 @@ def output_fields(s, run_kind):
 
     rt = numeric(0, convert=number)
     binary = numeric(0, 1)
-    boolean = allowed({"true", "false"})
+    boolean = lambda value, _row: flag(value) is not None
     all_conditions = {row.get("condition") for row in s.rows}
     all_help = {row.get("help_condition") for row in s.rows}
     valid_sources = {"random", "url_override"} if run_kind == "test" else {"random"}
@@ -609,7 +609,7 @@ def output_fields(s, run_kind):
         Field("pre_emotion", lambda r: post(r) or (event(r) == "outcome" and flag(r.get("is_probe")) is True), relation(lambda r: copied(s, r, "pre", "response")), "Post-emotion and probe outcome rows, copied from the pre-emotion response."),
         Field("post_emotion", post, relation(lambda r: integer(r.get("response"))), "Post-emotion rows, equal to their response."),
         Field("emotion_change", post, relation(lambda r: difference(integer(r.get("response")), copied(s, r, "pre", "response"))), "Post-emotion rows, post minus pre response."),
-        Field("typing_completed", on("typing_task"), allowed({"true"}), "Typing rows, true."),
+        Field("typing_completed", on("typing_task"), lambda v, _r: flag(v) is True, "Typing rows, true."),
         Field("typing_count", on("typing_task"), numeric(20, 20), "Typing rows, integer 20."),
         Field("memory_check_number", on("memory_check"), lambda v, r: equals(v, memory_number(r)), "Memory rows, 0 for practice or the main position's index from 1 to 16."),
         Field("after_trial_in_partner", on("memory_check"), lambda v, r: equals(v, 4 if practice(r) else trial_number(r)) and (practice(r) or integer(v) in MEMORY), "Memory rows, 4 for practice or the corresponding main trial in D9."),
@@ -621,7 +621,7 @@ def output_fields(s, run_kind):
         Field("matches_one_back", on("memory_check"), lambda v, r: memory_answer(s, r, after=True) is not None and r.get("memory_response") in {"yes", "no"} and flag(v) is (r.get("memory_response") == memory_answer(s, r, after=True)), "Memory rows, boolean indicating agreement with the just-completed outcome."),
         Field("check_number", on("attention_check"), lambda v, r: trial_number(r) in ATTENTION and equals(v, ATTENTION.index(trial_number(r)) + 1), "Attention rows, 1–4 matching the fixed check positions."),
         Field("after_trial", on("attention_check"), lambda v, r: integer(v) in ATTENTION and equals(v, trial_number(r)), "Attention rows, 12, 30, 60 or 72 and matching trial_number."),
-        Field("attention_passed", on("attention_check"), lambda v, r: v == "true" and equals(r.get("response"), 100), "Attention rows, true with response of 100."),
+        Field("attention_passed", on("attention_check"), lambda v, r: flag(v) is True and equals(r.get("response"), 100), "Attention rows, true with response of 100."),
         Field("attention_failed_attempts", on("attention_check"), numeric(0), "Attention rows, a nonnegative integer."),
         Field("page", on("comprehension_check"), numeric(1, 2), "Comprehension rows, page 1 or 2."),
         Field("comprehension_score_p1", lambda r: selected(r, 1), lambda v, r: survey_response(r) and equals(v, comprehension_one(r)), "Page 1 only, 0–2 and recomputed from the two typing questions."),
