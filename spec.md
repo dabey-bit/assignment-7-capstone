@@ -264,7 +264,7 @@ The task uses browser timing. I estimate screen onset from the first `requestAni
 | Property | Purpose |
 |---|---|
 | D15 | Keeps practice responses out of the main-task lagged variables. |
-| Q3 (400 ms guard on instruction pages) | Stops a held or repeated SPACEBAR from skipping the next instruction page. |
+| Q3 (400 ms guard on instruction pages) | Ignores SPACEBAR for the first 400 ms of each instruction page, so a press can’t advance the page during that time. The handler doesn’t check for keyboard auto-repeat, so the guard alone doesn’t guarantee that a SPACEBAR held past 400 ms can’t advance a page. I tested holding SPACEBAR myself while developing the task and saw no unintended skipping. There’s no separate automated Assignment 7 held-Space test. |
 | Q4 | Ties long instruction text to the approved source instead of repeating it here. |
 | Q14 (character filter, paste block, 250 ms lockout) | Keeps the typing task to 20 deliberate entries. |
 | Q20 (self-describe text boxes) | Captures free-text answers for the "Prefer to self-describe" and "Other" options. |
@@ -294,6 +294,7 @@ The first frozen version is tagged `spec-v1`. Every later change to `spec.md` go
 | `spec-change:` (see `git log` for the hash) | 2026-12-02 | I clarified the unfiltered shuffle in D7 and the cleared typing box in Q14. I added responses to all five review comments below. | The review identified wording that allowed different interpretations. | Received peer review and source review. | No data were changed. These describe the existing build. Reload effects across research files remain unverified. |
 | `spec-change:` (see `git log` for the hash) | 2026-12-03 | I changed Q4’s reference from the 2026-11-03 Word file to the source copy I reviewed and identified as my approved wording baseline. | The available Word file did not match the recorded hash, so its approved version could not be verified. | My supplied code matches the `ed60ae2` source after line-ending and final-newline normalization. The transcript and condition-dependent wording were reviewed separately. The Word file itself remains unverified. | No experimental wording or participant data changed. |
 | `spec-change:` (see `git log` for the hash) | 2026-12-03 | Peer-review responses 2 and 5 only. Response 5 now records the held-Space safeguards in my original code and my own manual testing during development. Response 2 now separates my own review of the wording from the Word file’s hash limitation. No property changed. | The earlier responses read as if I’d never tested held Space or never verified the wording. I’d done both while developing the task, but neither was recorded as a separate Assignment 7 test. | My own review of the documentation. | No. No property, task wording or data changed. |
+| `spec-change:` (see `git log` for the hash) | 2026-12-03 | Section 3b only: the Q3 note now says what the 400 ms guard does and doesn’t guarantee, and records my manual held-Space testing. No property changed. | The old note said the guard stops a held or repeated SPACEBAR from skipping pages. That’s stronger than the code supports, because the instruction-page handler doesn’t check for auto-repeat. | Source review of the instruction-page handler. | No. No property, task wording or data changed. |
 
 Template for later entries:
 
